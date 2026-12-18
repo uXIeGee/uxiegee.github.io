@@ -1,0 +1,112 @@
+[
+  {
+    "id": "datawhalevibecoding03",
+    "title": "从需求到模型_VibeCoding",
+    "date": "2026-10-06",
+    "category": "语言模型",
+    "heat": 1390,
+    "comments": 0,
+    "summary": "先想清楚再做，先做核心再扩展，不怕出错快速迭代",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=47&type=url&itype=image",
+    "file": "/posts/datawhalevibecoding03.md"
+  },
+  {
+    "id": "datawhalevibecoding02",
+    "title": "z.ai项目下载至本地运行记录-DataWhale_VibeCoding02",
+    "date": "2026-09-28",
+    "category": "语言模型",
+    "heat": 1617,
+    "comments": 0,
+    "summary": "这次要将 z.ai 生成的项目下载至本地运行。将项目文件夹在本地使用 Trae 打开后，以下是我在 Trae Builder的交互记录，供大家交流参考",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=46&type=url&itype=image",
+    "file": "/posts/datawhalevibecoding02.md"
+  },
+  {
+    "id": "datawhalevibecoding01",
+    "title": "鲸鱼迁徙日记_DataWhale_VibeCoding01",
+    "date": "2026-01-13",
+    "category": "语言模型",
+    "heat": 1522,
+    "comments": 0,
+    "summary": "一个基于 AI 的互动网页游戏，玩家帮助鲸鱼完成从北极到南极的史诗迁徙旅程。",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/datawhalevibecoding01.md"
+  },
+  {
+    "id": "obisidianwereadsync",
+    "title": "安卓手机抓包解决Obisidian微信读书同步失败",
+    "date": "2025-05-01",
+    "category": "工具技巧",
+    "heat": 4455,
+    "comments": 0,
+    "summary": "背景2025 年 4 月微信读书更新了缓存机制，导致Obisidian 上的微信读书同步功能不可用。相关讨论，其他解决方案见 issues",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=44&type=url&itype=image",
+    "file": "/posts/obisidianwereadsync.md"
+  },
+  {
+    "id": "llm05",
+    "title": "主流模型架构及新型架构-DataWhale大语言模型05",
+    "date": "2025-03-22",
+    "category": "语言模型",
+    "heat": 3295,
+    "comments": 0,
+    "summary": "在预训练语言模型时代，自然语言处理领域广泛采用了预训练 + 微调的范式，并诞生了以 BERT 为代表的编码器架构、以 GPT 为代表的解码器架构。本篇笔记将主要介绍解码器架构及长上下文模型。",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=43&type=url&itype=image",
+    "file": "/posts/llm05.md"
+  },
+  {
+    "id": "llm04",
+    "title": "Transformer 架构及配置-DataWhale大语言模型04",
+    "date": "2025-03-20",
+    "category": "语言模型",
+    "heat": 2620,
+    "comments": 0,
+    "summary": "原始的 Transformer 模型由编码器和解码器两个部分构成，而这两个部分实际上可以独立使用。大语言模型主要使用解码器架构，对于 Transformer 本身的结构与配置改变并不大。",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=42&type=url&itype=image",
+    "file": "/posts/llm05.md"
+  },
+  {
+    "id": "llm03",
+    "title": "GPT、DeepSeek 模型介绍-DataWhale大语言模型03",
+    "date": "2025-03-17",
+    "category": "语言模型",
+    "heat": 3962,
+    "comments": 0,
+    "summary": "大模型的技术基础，预训练与指令微调、扩展法则和涌现能力。这一篇介绍大语言模型中处于浪潮之巅的 GPT、DeepSeek 模型。",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=41&type=url&itype=image",
+    "file": "/posts/llm05.md"
+  },
+  {
+    "id": "llm02",
+    "title": "大模型技术基础-DataWhale大语言模型02",
+    "date": "2025-03-15",
+    "category": "语言模型",
+    "heat": 3751,
+    "comments": 0,
+    "summary": "大语言模型参数到达一定规模后量变引起质变。本篇笔记从大语言模型的参数规模和构建方式切入，介绍大模型的技术基础。",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=40&type=url&itype=image",
+    "file": "/posts/llm05.md"
+  },
+  {
+    "id": "llm01",
+    "title": "语言模型发展历程-DataWhale大语言模型01",
+    "date": "2025-03-12",
+    "category": "语言模型",
+    "heat": 2695,
+    "comments": 0,
+    "summary": "2022 年底 ChatGPT 上线，2025 年 DeepSeek-R1 进入公众视野。这些产品背后的大语言模型 (LLM) 技术并非一蹴而就。",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=39&type=url&itype=image",
+    "file": "/posts/llm05.md"
+  },
+  {
+    "id": "obsidiandataviewjs",
+    "title": "在Obsidian用dataviewjs做可视化图表(双Y轴折线图为例)",
+    "date": "2025-01-21",
+    "category": "工具技巧",
+    "heat": 4278,
+    "comments": 0,
+    "summary": "图表插件选了插件库里下载量最大的 charts。通过 dataviewjs 动态聚合笔记元数据并绘制双 Y 轴折线走势图。",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=38&type=url&itype=image",
+    "file": "/posts/obsidiandataviewjs.md"
+  }
+]

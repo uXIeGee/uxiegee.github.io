@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title itemprop="name">bingqing that grows with you.</title>
+  <meta name="description" content="Bingqing的主页" />
+  <meta name="keywords" content="Bingqing, 博客, Shizuku, 语言模型, Obsidian" />
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/images/avatar.jpg">
+
+  <!-- 外部字体与图标库 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css?family=Noto+SerifMerriweather|Merriweather+Sans|Source+Code+Pro|Ubuntu:400,700|Noto+Serif+SC&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/assets/css/iconfont.css">
+
+  <!-- Sakura 核心样式与依赖 -->
+  <link rel="stylesheet" href="/assets/css/sakura-style.css">
+  <link rel="stylesheet" href="/assets/css/lib.css">
+  <link rel="stylesheet" href="/assets/css/highlight-dracula.css">
+  <link rel="stylesheet" href="/src/blog-enhancements.css">
+
+  <style type="text/css">
+    .site-top .lower nav {
+      display: block !important;
+    }
+
+    /* 关键视觉与动效资源定位 */
+    #banner_wave_1 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 65px;
+      background: url(/assets/images/wave1.png) repeat-x;
+      animation: wave 12s linear infinite;
+      z-index: 10;
+      opacity: 0.8;
+    }
+
+    #banner_wave_2 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 80px;
+      background: url(/assets/images/wave2.png) repeat-x;
+      animation: wave 18s linear infinite;
+      z-index: 9;
+      opacity: 0.5;
+    }
+
+    @keyframes wave {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .cd-top {
+      background: url(/assets/images/scroll.png) no-repeat center;
+    }
+
+    .author-profile i,
+    .post-like a,
+    .post-share .show-share,
+    .sub-text,
+    .we-info a,
+    span.sitename,
+    .post-more i:hover,
+    #pagination a:hover,
+    .post-content a:hover,
+    .float-content i:hover {
+      color: #fe9600;
+    }
+
+    .feature i,
+    .feature-title span,
+    .download,
+    .navigator i:hover,
+    .links ul li:before,
+    .ar-time i,
+    span.ar-circle,
+    .object,
+    .comment .comment-reply-link {
+      background: #fe9600;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #fe9600;
+    }
+
+    .link-title,
+    .links ul li:hover,
+    #pagination a:hover {
+      border-color: #fe9600;
+    }
+
+    .entry-content a:hover,
+    .site-info a:hover,
+    .site-top ul li a:hover,
+    .entry-title a:hover,
+    #archives-temp h3,
+    .site-title a:hover,
+    i.iconfont.js-toggle-search.iconsearch:hover {
+      color: #fe9600;
+    }
+
+    .site-top ul li a:after {
+      background-color: #fe9600;
+    }
+
+    /* 黑夜模式 (Dark Mode) */
+    body.dark {
+      background-color: #181a1b !important;
+      color: #c8c3bc;
+    }
+
+    body.dark .site-header,
+    body.dark .site-top {
+      background: rgba(24, 26, 27, 0.85);
+    }
+
+    .site-branding .site-title a {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+      font-weight: 800 !important;
+      font-size: 28px !important;
+      letter-spacing: -0.04em !important;
+      line-height: 1 !important;
+      color: #111827 !important;
+    }
+
+    body.dark .site-branding .site-title a {
+      color: #ffffff !important;
+    }
+
+    body.dark .header-info,
+    body.dark .top-social img {
+      color: #fff;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    body.dark .the-feature.from_left_and_right .info {
+      background-color: rgba(0, 0, 0, 0.75);
+    }
+
+    body.dark .post-list-thumb {
+      background: rgba(30, 32, 35, 0.95);
+      border-color: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    body.dark .post-title h3 {
+      color: #e8e6e3;
+    }
+
+    body.dark .float-content p {
+      color: #a8a29e;
+    }
+
+    body.dark .m-cd-top {
+      background-color: rgba(0, 0, 0, 0.8) !important;
+      color: #fe9600;
+    }
+
+    body.dark #archives-content .brick a {
+      background: #24272a;
+      color: #ddd;
+    }
+  </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('theme') === 'dark') {
+        localStorage.setItem('sakura_theme', 'bg_7');
+      } else if (params.get('theme') === 'light') {
+        localStorage.setItem('sakura_theme', 'bg_0');
+      }
+      var saved = localStorage.getItem('sakura_theme');
+      if (saved === 'bg_7') {
+        document.documentElement.classList.add('dark');
+        document.addEventListener('DOMContentLoaded', function () {
+          if (document.body) document.body.classList.add('dark');
+        });
+      }
+    })();
+  </script>
+</head>
+
+<body class="hfeed chinese-font serif">
+  <canvas id="bm-dither-canvas" class="bm-dither-canvas"></canvas>
+  <section id="main-container">
+
+    <!-- 全局吸顶导航栏 (图4样式：左侧头像+Hi,Bingqing；图2居中导航；右侧操作按钮) -->
+    <header class="site-header is-homepage" role="banner">
+      <div class="site-top">
+        <!-- 左侧：图4样式，头像居首并紧随 Hi, Bingqing 标识 -->
+        <div class="site-top-left">
+          <a href="#/" class="site-brand-item" title="Hi, Bingqing">
+            <img src="/assets/images/avatar.png" width="26" height="26" alt="Bingqing" class="brand-avatar-img">
+            <span class="brand-text">Hi, Bingqing</span>
+          </a>
+        </div>
+
+        <!-- 中间：图2样式，首页 时间线 分类 阅读清单 绘图板 文A ▾ 居中显示 -->
+        <div class="site-top-center">
+          <nav class="navbar" role="navigation">
+            <ul id="menu-menu-1" class="menu">
+              <li><a href="#/"><span class="faa-parent animated-hover">首页</span></a></li>
+              <li><a href="#/archives"><span class="faa-parent animated-hover">时间线</span></a></li>
+              <li><a href="#/categories"><span class="faa-parent animated-hover">分类</span></a></li>
+              <li><a href="#/readinglist"><span class="faa-parent animated-hover">阅读清单</span></a></li>
+              <li><a href="https://excalidraw.com/" target="_blank"><span class="faa-parent animated-hover">绘图板</span></a></li>
+              <!-- 中英文转化按钮保留在导航项最右侧并一同居中 -->
+              <li class="menu-item-lang" id="menu-item-lang">
+                <a href="javascript:void(0);" id="lang-trigger" role="button" aria-haspopup="true" aria-expanded="false" title="切换语言 / Switch Language">
+                  <span class="faa-parent animated-hover nav-lang-trigger-inner">
+                    <span class="lang-icon" aria-hidden="true">
+                      <span class="icon-text-wen">文</span>
+                      <span class="icon-text-a">A</span>
+                    </span>
+                    <svg class="lang-chevron-svg" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2.5 4.5L6 8L9.5 4.5"/>
+                    </svg>
+                  </span>
+                </a>
+                <div class="lang-dropdown" id="lang-dropdown">
+                  <div class="lang-option active" data-lang="zh">
+                    <span class="lang-name">中文</span>
+                  </div>
+                  <div class="lang-option" data-lang="en">
+                    <span class="lang-name">English</span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- 右侧：搜索按钮及白天黑夜模式按钮 -->
+        <div class="site-top-right">
+          <div class="site-top-actions">
+            <div class="searchbox" title="搜索文章" role="button" tabindex="0">
+              <i class="iconfont js-toggle-search iconsearch icon-search"></i>
+            </div>
+            <div class="header-theme-toggle" id="header-theme-toggle" role="button" aria-label="切换白天/深色主题" title="切换白天/深色主题">
+              <div class="theme-btn-inner">
+                <!-- 太阳图标 (深色模式下展示) -->
+                <svg class="theme-sun-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                  <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                  <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                  <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                  <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                  <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                  <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                  <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                </svg>
+                <!-- 月亮图标 (白天模式下展示) -->
+                <svg class="theme-moon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 首页全屏 Hero 屏 (BLESS 视差背景 + 动态海浪) -->
+    <div class="headertop filter-grid">
+      <figure id="centerbg" class="centerbg"
+        style="background-image: url('https://imgapi.xl0408.top/index.php?home=home&type=url&itype=image');">
+        <div class="focusinfo">
+          <h1 class="center-text glitch" data-text="BLESS">BLESS</h1>
+          <div class="header-info no-select">
+            <div class="top-social_v2">
+              <li id="bg-pre" title="上一张背景图">
+                <img class="flipx" src="/assets/images/next-b.svg" alt="pre">
+              </li>
+              <li id="bg-next" title="下一张背景图">
+                <img src="/assets/images/next-b.svg" alt="next">
+              </li>
+            </div>
+          </div>
+        </div>
+        <div id="banner_wave_1"></div>
+        <div id="banner_wave_2"></div>
+      </figure>
+
+      <!-- 首页平滑下滑指示箭头 -->
+      <div class="headertop-down faa-float animated">
+        <span><i class="fa fa-chevron-down" aria-hidden="true"></i></span>
+      </div>
+    </div>
+
+    <!-- 页面主体容器 -->
+    <div id="page" class="site wrapper">
+      <div class="blank"></div>
+
+      <!-- 动态内容渲染容器 (首页/文章页/时间线/分类) -->
+      <div id="content" class="site-content">
+        <!-- 由 src/main.js 动态渲染 -->
+      </div>
+
+    </div><!-- #page -->
+
+    <!-- 页脚 -->
+    <footer id="colophon" class="site-footer" role="contentinfo">
+      <div class="site-info">
+        <div class="footertext">
+          <p class="foo-logo" style="background-image: url('/assets/images/Shizuku.svg');"></p>
+        </div>
+        <div class="footer-device">
+          <p style="font-family: 'Ubuntu', sans-serif;">
+            <span>Powered <i class="fa fa-vimeo animated" style="color: #e74c3c;"></i> by <a rel="me" target="_blank"
+                href="https://vitejs.dev" style="text-decoration:none;">Vite & Node.js</a></span>
+            •
+            <span>Crafted with <i class="fa fa-heart animated" style="color: #e74c3c;"></i> by <a rel="me"
+                target="_blank" href="https://github.com/LIlGG/halo-theme-Shizuku" style="text-decoration:none;">Shizuku
+                (LIlGG)</a></span>
+          </p>
+          <p>© 2026 Bingqing</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 移动端侧边抽屉导航栏 -->
+    <div class="openNav">
+      <div class="iconflat">
+        <div class="icon"></div>
+      </div>
+      <div class="site-branding">
+        <h1 class="site-title"><a href="#/">Hi, Bingqing</a></h1>
+      </div>
+    </div>
+    <div id="mo-nav">
+      <div class="m-avatar">
+        <img src="/assets/images/avatar.png" alt="Bingqing">
+      </div>
+      <p
+        style="text-align: center; color: #333; font-weight: 900; font-family: 'Ubuntu', sans-serif; letter-spacing: 1.5px">
+        BLESS</p>
+      <div class="m-search">
+        <input class="m-search-input js-toggle-search" type="search" placeholder="搜索文章..." readonly>
+      </div>
+      <ul class="menu">
+        <li><a href="#/">首页</a></li>
+        <li><a href="#/archives">时间线</a></li>
+        <li><a href="#/categories">分类</a></li>
+        <li><a href="#/readinglist">阅读清单</a></li>
+      </ul>
+      <p class="m-footer">© 2026 Bingqing</p>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <button class="m-cd-top" title="回到顶部" style="display: none;">
+      <i class="fa fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- 全屏搜索浮层 -->
+    <form class="js-search search-form search-form--modal" onsubmit="event.preventDefault();" role="search">
+      <div class="search-form__inner">
+        <div>
+          <p class="micro mb-">输入关键词即时检索文章库 ...</p>
+          <i class="iconfont icon-search"></i>
+          <input class="text-input" type="search" placeholder="输入搜索标题或内容..." autocomplete="off">
+        </div>
+      </div>
+      <div class="search_close"></div>
+    </form>
+
+    <!-- 主题调色板切换工具 Scheme Tool -->
+    <div class="changeSkin-gear no-select">
+      <div class="keys">
+        <span id="open-skinMenu">切换主题 | SCHEME TOOL &nbsp;<i class="fa fa-cog fa-spin"></i></span>
+      </div>
+    </div>
+    <div class="skin-menu no-select">
+      <div class="theme-controls row-container">
+        <ul class="menu-list">
+          <li id="bg_0" title="默认纯白"><i class="fa fa-television" aria-hidden="true"></i></li>
+          <li id="bg_1" title="樱花飞舞 (Shizuku 动态花瓣)"><i class="iconfont icon-sakura" aria-hidden="true"></i></li>
+          <li id="bg_2" title="格子控"><i class="fa fa-slack" aria-hidden="true"></i></li>
+          <li id="bg_3" title="小点点"><i class="iconfont icon-dots" aria-hidden="true"></i></li>
+          <li id="bg_4" title="力量橙"><i class="fa fa-optin-monster" aria-hidden="true"></i></li>
+          <li id="bg_5" title="Pixiv 主题"><i class="iconfont icon-pixiv" aria-hidden="true"></i></li>
+          <li id="bg_6" title="必应每日美图"><i class="iconfont icon-bing" aria-hidden="true"></i></li>
+          <li id="bg_7" title="关灯！深色模式"><i class="fa fa-moon-o" aria-hidden="true"></i></li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 入口模块 -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
