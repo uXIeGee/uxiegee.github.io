@@ -586,7 +586,7 @@ class SakuraApp {
         <article class="post post-list-thumb ${isLeft ? 'post-list-thumb-left' : ''}" itemscope="" itemtype="http://schema.org/BlogPosting">
           <div class="post-thumb">
             <a href="#/archives/${post.id}">
-              <img src="${post.cover}" alt="${post.title}" loading="lazy" class="lazyload" onerror="this.src='/assets/images/feature-bg.jpg'" />
+              <img src="${this.coverSrc(post)}" alt="${post.title}" loading="lazy" class="lazyload" onerror="this.src='/assets/images/feature-bg.jpg'" />
             </a>
           </div>
           <div class="post-content-wrap">
@@ -659,6 +659,14 @@ class SakuraApp {
   }
 
   // 隨機圖：同一服務依 postid 回傳隨機圖片；不同 slot 讓同頁多張圖各自不同，種子讓每次重新整理都換圖
+  // 文章封面輸出用：資料裡的 cover 保持原值；隨機圖 API 的網址加上文章 id，
+  // 否則多篇文章共用同一個網址時，瀏覽器只請求一次，所有卡片會拿到同一張圖
+  coverSrc(post) {
+    const cover = post.cover || '';
+    if (!cover.includes('imgapi.xl0408.top')) return cover;
+    return `${cover}${cover.includes('?') ? '&' : '?'}k=${encodeURIComponent(post.id)}&t=${this.imgSeed}`;
+  }
+
   randomImg(slot) {
     return `https://imgapi.xl0408.top/index.php?postid=${slot}&type=url&itype=image&t=${this.imgSeed}`;
   }
@@ -804,7 +812,7 @@ class SakuraApp {
     container.innerHTML = `
       <div class="pattern-center single-center no-select">
         <div class="pattern-attachment-img">
-          <img src="${post.cover}" alt="${post.title}" onerror="this.src='/assets/images/feature-bg.jpg'" />
+          <img src="${this.coverSrc(post)}" alt="${post.title}" onerror="this.src='/assets/images/feature-bg.jpg'" />
         </div>
         <header class="pattern-header single-header">
           <h1 class="entry-title">${post.title}</h1>
@@ -1234,7 +1242,7 @@ class SakuraApp {
           <div class="feature">
             <a href="#/archives/${post.id}">
               <div class="overlay"><i class="iconfont icon-text"></i></div>
-              <img src="${post.cover}" alt="${escapeHtml(post.title)}" loading="lazy" onerror="this.src='/assets/images/feature-bg.jpg'" />
+              <img src="${this.coverSrc(post)}" alt="${escapeHtml(post.title)}" loading="lazy" onerror="this.src='/assets/images/feature-bg.jpg'" />
             </a>
           </div>
           <h1 class="entry-title"><a href="#/archives/${post.id}">${escapeHtml(post.title)}</a></h1>
