@@ -3014,3 +3014,18 @@ body .article-body .table-wrap code {
   white-space: nowrap;
   word-break: keep-all !important;
 }
+
+/* 手機版表格：上面 .article-body td 的 overflow-wrap:anywhere 會讓每欄最小寬度縮到一個字，
+   表格自動排版就把欄位壓成一兩個字寬、列高被拉得很長。
+   表格內改回 break-word（不影響最小寬度），每欄至少約 5 個字寬；放不下時由 .table-wrap 橫向捲動 */
+@media (max-width: 768px) {
+  body .article-body .table-wrap th,
+  body .article-body .table-wrap td {
+    overflow-wrap: break-word;
+    min-width: 5.5em;
+    padding: 8px 10px !important;
+  }
+  body .article-body .table-wrap table {
+    font-size: 0.86em;
+  }
+}
