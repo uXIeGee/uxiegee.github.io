@@ -1,5 +1,16 @@
 [
   {
+    "id": "zhigeng-url",
+    "title": "网址 (URL)：从看懂到识破伪装｜知更实战训练",
+    "date": "2026-12-16",
+    "category": "网络安全",
+    "heat": 0,
+    "comments": 0,
+    "summary": "6 个知识点、27 个任务：拆解网址结构、协议与域名，学会判断一条网址真正连到哪里",
+    "cover": "/assets/images/posts/zhigeng-url/whiteboard-url-parts.png",
+    "file": "/posts/zhigeng-url.md"
+  },
+  {
     "id": "datawhalevibecoding03",
     "title": "从需求到模型_VibeCoding",
     "date": "2026-10-06",
