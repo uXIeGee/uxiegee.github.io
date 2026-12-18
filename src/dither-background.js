@@ -14,6 +14,8 @@ export class DitherBackground {
     this.animId = null;
     this.startTime = performance.now();
     this.uniforms = {};
+    // 系統開啟「減少動態效果」時只畫一張靜態畫面，不跑逐幀動畫
+    this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // 1:1 Basic Memory shader parameters (tuned for clear visibility matching Figure 4)
     this.config = {
@@ -213,7 +215,15 @@ void main() {
 
     this.updateTheme();
 
-    window.addEventListener('resize', () => this.resize());
+    window.addEventListener('resize', () => {
+      this.resize();
+      // 靜態模式沒有逐幀迴圈，尺寸改變後要手動重畫一次
+      if (this.reduceMotion.matches) this.render();
+    });
+    // 使用者中途切換系統設定時：關閉 → 恢復動畫；開啟 → 下一幀起停止排程
+    this.reduceMotion.addEventListener('change', () => {
+      if (!this.reduceMotion.matches && !this.animId) this.render();
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         if (this.animId) cancelAnimationFrame(this.animId);
@@ -247,6 +257,8 @@ void main() {
     const opacity = isDark ? this.config.darkOpacity : this.config.lightOpacity;
     this.gl.uniform3f(this.uniforms.u_ink, ink[0], ink[1], ink[2]);
     this.gl.uniform1f(this.uniforms.u_opacity, opacity);
+    // 靜態模式下切換深淺色後重畫，否則畫面停在舊配色
+    if (this.reduceMotion.matches && this.program) this.render();
   }
 
   resize() {
@@ -267,6 +279,10 @@ void main() {
     const time = (timestamp - this.startTime) / 1000;
     this.gl.uniform1f(this.uniforms.u_time, time);
     this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4);
+    if (this.reduceMotion.matches) {
+      this.animId = null;
+      return;
+    }
     this.animId = requestAnimationFrame((t) => this.render(t));
   }
 }

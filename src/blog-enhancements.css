@@ -3,7 +3,7 @@
    ========================================================= */
 
 :root {
-  --theme-accent: #fe9600;
+  --theme-accent: #30735b;
   --theme-accent-hover: #e08500;
   --bg-primary: #ffffff;
   --text-main: #333333;
@@ -79,7 +79,7 @@ body.dark .site-header.yya {
 .site-branding .site-title a:hover {
   opacity: 0.8 !important;
   transform: translateY(-1px) !important;
-  color: var(--theme-accent, #fe9600) !important;
+  color: var(--theme-accent, #30735b) !important;
 }
 
 body.dark .site-branding .site-title a {
@@ -567,7 +567,7 @@ body:not(.dark) .toc-item.is-active-link {
   top: 0 !important;
   bottom: 0 !important;
   width: 3px !important;
-  background-color: var(--theme-accent, #fe9600) !important;
+  background-color: var(--theme-accent, #30735b) !important;
   z-index: 2 !important;
   box-shadow: none !important;
   border-radius: 0 !important;
@@ -898,7 +898,7 @@ body.dark #archives-content {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #fe9600;
+  background: var(--theme-accent, #30735b);
   color: #fff;
   display: flex;
   align-items: center;
@@ -922,7 +922,7 @@ body.dark #archives-content {
   font-style: italic;
   font-size: 24px;
   font-weight: 700;
-  color: #fe9600;
+  color: var(--theme-accent, #30735b);
   margin: 0 0 0 42px !important;
   padding: 0 !important;
   display: inline-flex;
@@ -990,7 +990,7 @@ body.dark .archive-title h3:hover {
 .archive-item-wrapper .ar-circle {
   height: 9px;
   width: 9px;
-  background: #fe9600;
+  background: var(--theme-accent, #30735b);
   display: inline-block;
   position: absolute;
   left: -25px;
@@ -1436,8 +1436,8 @@ body.dark .site-top-actions .header-theme-toggle {
 .site-top-actions .searchbox:hover,
 .site-top-actions .header-theme-toggle:hover {
   transform: translateY(-1px) scale(1.08) !important;
-  border-color: var(--theme-accent, #fe9600) !important;
-  color: var(--theme-accent, #fe9600) !important;
+  border-color: var(--theme-accent, #30735b) !important;
+  color: var(--theme-accent, #30735b) !important;
   box-shadow: 0 3px 10px rgba(254, 150, 0, 0.25) !important;
 }
 
@@ -1531,7 +1531,7 @@ body.dark .site-top-center .navbar ul.menu li a {
 .site-top-center .navbar ul.menu li a.active,
 .site-top-center .navbar ul.menu li.current-menu-item a,
 .site-top-center .navbar ul.menu li.current_page_item a {
-  color: #fe9600 !important;
+  color: var(--theme-accent, #30735b) !important;
   text-shadow: 0 0 8px rgba(254, 150, 0, 0.25) !important;
 }
 
@@ -1545,7 +1545,7 @@ body.dark .site-top-center .navbar ul.menu li a {
   left: 50% !important;
   transform: translateX(-50%) !important;
   height: 3px !important;
-  background-color: #fe9600 !important;
+  background-color: var(--theme-accent, #30735b) !important;
   width: 100% !important;
   max-width: 0 !important;
   border-radius: 2px !important;
@@ -1800,7 +1800,7 @@ body:not(.dark) .searchbox i {
 }
 
 body:not(.dark) .searchbox i:hover {
-  color: var(--theme-accent, #fe9600) !important;
+  color: var(--theme-accent, #30735b) !important;
 }
 
 /* =========================================================
@@ -2195,7 +2195,7 @@ body:not(.dark) .site-footer a {
 }
 
 body:not(.dark) .site-footer a:hover {
-  color: var(--theme-accent, #fe9600) !important;
+  color: var(--theme-accent, #30735b) !important;
 }
 
 /* 响应式适配 */
@@ -2381,7 +2381,7 @@ body.dark .bm-tip-summary {
 
 .bm-tip-footer {
   font-size: 11px !important;
-  color: var(--theme-accent, #fe9600) !important;
+  color: var(--theme-accent, #30735b) !important;
   font-weight: 500 !important;
   display: flex !important;
   align-items: center !important;

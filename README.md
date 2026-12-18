@@ -86,7 +86,6 @@ npm run preview
    heat: 1024
    comments: 0
    summary: "这里是文章的简短摘要，展示在首页卡片流中..."
-   cover: "https://imgapi.xl0408.top/index.php?type=url&itype=image"
    ---
 
    # 正文一级标题
@@ -104,10 +103,12 @@ npm run preview
      "heat": 1024,
      "comments": 0,
      "summary": "这里是文章的简短摘要...",
-     "cover": "https://imgapi.xl0408.top/index.php?type=url&itype=image",
      "file": "/posts/my-new-post.md"
    }
    ```
+   `cover` 为可选字段：首页卡片固定使用程序生成的封面（分类名＋编号），不再读取外部图床；
+   若要给文章详情页指定头图，填写 `public/` 下的本地路径（如 `/assets/images/xxx.jpg`），未填写时使用 `feature-bg.jpg`。
+   新增分类时，在 `src/main.js` 的 `TOPIC_KEYS` 补上分类名与配色代号。
    刷新页面即可在首页发现流、分类列表及时间线中查看到新增文章。
 
 ### 4. 站点配置与个性化

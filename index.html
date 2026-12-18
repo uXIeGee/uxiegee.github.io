@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title itemprop="name">bingqing that grows with you.</title>
-  <meta name="description" content="Bingqing的主页" />
-  <meta name="keywords" content="Bingqing, 博客, Shizuku, 语言模型, Obsidian" />
+  <meta name="description" content="Bingqing 的學習筆記：大型語言模型、Vibe Coding 與 Obsidian 工具技巧" />
+  <meta name="keywords" content="Bingqing, 部落格, 語言模型, Vibe Coding, Obsidian" />
   <link rel="shortcut icon" type="image/x-icon" href="/assets/images/avatar.jpg">
 
-  <!-- 外部字体与图标库 -->
+  <!-- 外部字型與圖示庫：Source Serif 4 標題、JetBrains Mono 日期數字、Noto Serif SC 文章內文 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css?family=Noto+SerifMerriweather|Merriweather+Sans|Source+Code+Pro|Ubuntu:400,700|Noto+Serif+SC&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="/assets/css/iconfont.css">
 
@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="/assets/css/lib.css">
   <link rel="stylesheet" href="/assets/css/highlight-dracula.css">
   <link rel="stylesheet" href="/src/blog-enhancements.css">
+  <!-- 2026-12 介面審查修正：放最後載入，覆蓋前面的主題樣式 -->
+  <link rel="stylesheet" href="/src/ui-review.css">
 
   <style type="text/css">
     .site-top .lower nav {
@@ -79,7 +81,7 @@
     #pagination a:hover,
     .post-content a:hover,
     .float-content i:hover {
-      color: #fe9600;
+      color: var(--theme-accent);
     }
 
     .feature i,
@@ -91,17 +93,17 @@
     span.ar-circle,
     .object,
     .comment .comment-reply-link {
-      background: #fe9600;
+      background: var(--theme-accent);
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #fe9600;
+      background: var(--theme-accent);
     }
 
     .link-title,
     .links ul li:hover,
     #pagination a:hover {
-      border-color: #fe9600;
+      border-color: var(--theme-accent);
     }
 
     .entry-content a:hover,
@@ -111,11 +113,11 @@
     #archives-temp h3,
     .site-title a:hover,
     i.iconfont.js-toggle-search.iconsearch:hover {
-      color: #fe9600;
+      color: var(--theme-accent);
     }
 
     .site-top ul li a:after {
-      background-color: #fe9600;
+      background-color: var(--theme-accent);
     }
 
     /* 黑夜模式 (Dark Mode) */
@@ -168,7 +170,7 @@
 
     body.dark .m-cd-top {
       background-color: rgba(0, 0, 0, 0.8) !important;
-      color: #fe9600;
+      color: var(--theme-accent);
     }
 
     body.dark #archives-content .brick a {
@@ -214,14 +216,14 @@
         <div class="site-top-center">
           <nav class="navbar" role="navigation">
             <ul id="menu-menu-1" class="menu">
-              <li><a href="#/"><span class="faa-parent animated-hover">首页</span></a></li>
-              <li><a href="#/archives"><span class="faa-parent animated-hover">时间线</span></a></li>
-              <li><a href="#/categories"><span class="faa-parent animated-hover">分类</span></a></li>
-              <li><a href="#/readinglist"><span class="faa-parent animated-hover">阅读清单</span></a></li>
-              <li><a href="https://excalidraw.com/" target="_blank"><span class="faa-parent animated-hover">绘图板</span></a></li>
+              <li><a href="#/"><span class="faa-parent animated-hover">首頁</span></a></li>
+              <li><a href="#/archives"><span class="faa-parent animated-hover">時間線</span></a></li>
+              <li><a href="#/categories"><span class="faa-parent animated-hover">分類</span></a></li>
+              <li><a href="#/readinglist"><span class="faa-parent animated-hover">閱讀清單</span></a></li>
+              <li><a href="https://excalidraw.com/" target="_blank"><span class="faa-parent animated-hover">繪圖板</span></a></li>
               <!-- 中英文转化按钮保留在导航项最右侧并一同居中 -->
               <li class="menu-item-lang" id="menu-item-lang">
-                <a href="javascript:void(0);" id="lang-trigger" role="button" aria-haspopup="true" aria-expanded="false" title="切换语言 / Switch Language">
+                <a href="javascript:void(0);" id="lang-trigger" role="button" aria-haspopup="true" aria-expanded="false" title="切換語言 / Switch Language" aria-label="切換語言 / Switch Language">
                   <span class="faa-parent animated-hover nav-lang-trigger-inner">
                     <span class="lang-icon" aria-hidden="true">
                       <span class="icon-text-wen">文</span>
@@ -248,10 +250,10 @@
         <!-- 右侧：搜索按钮及白天黑夜模式按钮 -->
         <div class="site-top-right">
           <div class="site-top-actions">
-            <div class="searchbox" title="搜索文章" role="button" tabindex="0">
+            <div class="searchbox js-toggle-search" title="搜尋文章" aria-label="搜尋文章" role="button" tabindex="0">
               <i class="iconfont js-toggle-search iconsearch icon-search"></i>
             </div>
-            <div class="header-theme-toggle" id="header-theme-toggle" role="button" aria-label="切换白天/深色主题" title="切换白天/深色主题">
+            <div class="header-theme-toggle" id="header-theme-toggle" role="button" tabindex="0" aria-label="切換深淺色主題" title="切換深淺色主題">
               <div class="theme-btn-inner">
                 <!-- 太阳图标 (深色模式下展示) -->
                 <svg class="theme-sun-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -281,7 +283,7 @@
       <figure id="centerbg" class="centerbg"
         style="background-image: url('https://imgapi.xl0408.top/index.php?home=home&type=url&itype=image');">
         <div class="focusinfo">
-          <h1 class="center-text glitch" data-text="BLESS">BLESS</h1>
+          <p class="center-text glitch" data-text="BLESS" aria-hidden="true">BLESS</p>
           <div class="header-info no-select">
             <div class="top-social_v2">
               <li id="bg-pre" title="上一张背景图">
@@ -321,13 +323,10 @@
           <p class="foo-logo" style="background-image: url('/assets/images/Shizuku.svg');"></p>
         </div>
         <div class="footer-device">
-          <p style="font-family: 'Ubuntu', sans-serif;">
-            <span>Powered <i class="fa fa-vimeo animated" style="color: #e74c3c;"></i> by <a rel="me" target="_blank"
-                href="https://vitejs.dev" style="text-decoration:none;">Vite & Node.js</a></span>
-            •
-            <span>Crafted with <i class="fa fa-heart animated" style="color: #e74c3c;"></i> by <a rel="me"
-                target="_blank" href="https://github.com/LIlGG/halo-theme-Shizuku" style="text-decoration:none;">Shizuku
-                (LIlGG)</a></span>
+          <p>
+            <span>以 <a target="_blank" rel="noopener" href="https://vitejs.dev">Vite</a> 建置</span>
+            <span aria-hidden="true">·</span>
+            <span>主題改自 <a target="_blank" rel="noopener" href="https://github.com/LIlGG/halo-theme-Shizuku">Shizuku（LIlGG）</a></span>
           </p>
           <p>© 2026 Bingqing</p>
         </div>
@@ -335,35 +334,33 @@
     </footer>
 
     <!-- 移动端侧边抽屉导航栏 -->
-    <div class="openNav">
+    <div class="openNav" role="button" tabindex="0" aria-label="開啟選單" aria-controls="mo-nav" aria-expanded="false">
       <div class="iconflat">
         <div class="icon"></div>
       </div>
       <div class="site-branding">
-        <h1 class="site-title"><a href="#/">Hi, Bingqing</a></h1>
+        <p class="site-title"><a href="#/">Hi, Bingqing</a></p>
       </div>
     </div>
     <div id="mo-nav">
       <div class="m-avatar">
         <img src="/assets/images/avatar.png" alt="Bingqing">
       </div>
-      <p
-        style="text-align: center; color: #333; font-weight: 900; font-family: 'Ubuntu', sans-serif; letter-spacing: 1.5px">
-        BLESS</p>
+      <p class="m-nav-name">Bingqing</p>
       <div class="m-search">
-        <input class="m-search-input js-toggle-search" type="search" placeholder="搜索文章..." readonly>
+        <input class="m-search-input js-toggle-search" type="search" placeholder="搜尋文章" readonly>
       </div>
       <ul class="menu">
-        <li><a href="#/">首页</a></li>
-        <li><a href="#/archives">时间线</a></li>
-        <li><a href="#/categories">分类</a></li>
-        <li><a href="#/readinglist">阅读清单</a></li>
+        <li><a href="#/">首頁</a></li>
+        <li><a href="#/archives">時間線</a></li>
+        <li><a href="#/categories">分類</a></li>
+        <li><a href="#/readinglist">閱讀清單</a></li>
       </ul>
       <p class="m-footer">© 2026 Bingqing</p>
     </div>
 
     <!-- 返回顶部按钮 -->
-    <button class="m-cd-top" title="回到顶部" style="display: none;">
+    <button class="m-cd-top" title="回到頂端" aria-label="回到頂端" style="display: none;">
       <i class="fa fa-chevron-up" aria-hidden="true"></i>
     </button>
 
@@ -371,9 +368,9 @@
     <form class="js-search search-form search-form--modal" onsubmit="event.preventDefault();" role="search">
       <div class="search-form__inner">
         <div>
-          <p class="micro mb-">输入关键词即时检索文章库 ...</p>
+          <p class="micro mb-">輸入關鍵字即時搜尋文章</p>
           <i class="iconfont icon-search"></i>
-          <input class="text-input" type="search" placeholder="输入搜索标题或内容..." autocomplete="off">
+          <input class="text-input" type="search" placeholder="搜尋標題或內容" autocomplete="off">
         </div>
       </div>
       <div class="search_close"></div>
@@ -382,20 +379,20 @@
     <!-- 主题调色板切换工具 Scheme Tool -->
     <div class="changeSkin-gear no-select">
       <div class="keys">
-        <span id="open-skinMenu">切换主题 | SCHEME TOOL &nbsp;<i class="fa fa-cog fa-spin"></i></span>
+        <span id="open-skinMenu">切換主題 <i class="fa fa-cog" aria-hidden="true"></i></span>
       </div>
     </div>
     <div class="skin-menu no-select">
       <div class="theme-controls row-container">
         <ul class="menu-list">
-          <li id="bg_0" title="默认纯白"><i class="fa fa-television" aria-hidden="true"></i></li>
-          <li id="bg_1" title="樱花飞舞 (Shizuku 动态花瓣)"><i class="iconfont icon-sakura" aria-hidden="true"></i></li>
-          <li id="bg_2" title="格子控"><i class="fa fa-slack" aria-hidden="true"></i></li>
-          <li id="bg_3" title="小点点"><i class="iconfont icon-dots" aria-hidden="true"></i></li>
-          <li id="bg_4" title="力量橙"><i class="fa fa-optin-monster" aria-hidden="true"></i></li>
-          <li id="bg_5" title="Pixiv 主题"><i class="iconfont icon-pixiv" aria-hidden="true"></i></li>
-          <li id="bg_6" title="必应每日美图"><i class="iconfont icon-bing" aria-hidden="true"></i></li>
-          <li id="bg_7" title="关灯！深色模式"><i class="fa fa-moon-o" aria-hidden="true"></i></li>
+          <li id="bg_0" title="預設純白"><i class="fa fa-television" aria-hidden="true"></i></li>
+          <li id="bg_1" title="櫻花飄落"><i class="iconfont icon-sakura" aria-hidden="true"></i></li>
+          <li id="bg_2" title="格子"><i class="fa fa-slack" aria-hidden="true"></i></li>
+          <li id="bg_3" title="小圓點"><i class="iconfont icon-dots" aria-hidden="true"></i></li>
+          <li id="bg_4" title="橙色"><i class="fa fa-optin-monster" aria-hidden="true"></i></li>
+          <li id="bg_5" title="Pixiv 主題"><i class="iconfont icon-pixiv" aria-hidden="true"></i></li>
+          <li id="bg_6" title="Bing 每日圖片"><i class="iconfont icon-bing" aria-hidden="true"></i></li>
+          <li id="bg_7" title="深色模式"><i class="fa fa-moon-o" aria-hidden="true"></i></li>
         </ul>
       </div>
     </div>

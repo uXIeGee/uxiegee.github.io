@@ -5,54 +5,60 @@ import { TimelineKnowledgeGraph } from './timeline-graph.js';
 
 const I18N_DICT = {
   zh: {
-    home: '首页',
-    timeline: '时间线',
-    categories: '分类',
-    readingList: '阅读清单',
-    memos: '记事板',
-    excalidraw: '绘图板',
+    home: '首頁',
+    timeline: '時間線',
+    categories: '分類',
+    readingList: '閱讀清單',
+    memos: '記事板',
+    excalidraw: '繪圖板',
     tools: '工具板',
-    prevBg: '上一张背景图',
-    nextBg: '下一张背景图',
-    emailMe: '邮件联系我',
-    serverNotice: '如果图片挂了可能是图床服务器在升级',
-    featuredLlmTitle: '大语言模型',
-    featuredLlmDesc: 'LLM 原理、架构演进与 Vibe Coding 原型实践',
-    featuredToolsTitle: '工具与效率技巧',
-    featuredToolsDesc: 'Obsidian 插件定制、抓包同步与可视化',
-    featuredArchiveTitle: '技术归档',
-    featuredArchiveDesc: '沉淀工程探索、架构选型与自动化思考',
-    discovery: 'Discovery / 发现',
-    allLoaded: '已加载全部精彩内容',
-    timelineTitle: '时间线 (Timeline)',
-    toggleTip: '点击展开/折叠该月份文章',
-    categoriesTitle: '文章分类 (Categories)',
+    prevBg: '上一張背景圖',
+    nextBg: '下一張背景圖',
+    emailMe: '寄信給我',
+    topicsTitle: '主題',
+    featuredLlmTitle: '大型語言模型',
+    featuredLlmDesc: 'LLM 原理、架構演進與 Vibe Coding 原型實作',
+    featuredToolsTitle: '工具與效率技巧',
+    featuredToolsDesc: 'Obsidian 外掛客製、封包擷取同步與視覺化',
+    featuredArchiveTitle: '技術歸檔',
+    featuredArchiveDesc: '依月份瀏覽所有文章',
+    discovery: '最新文章',
+    allLoaded: '共 {n} 篇，已全部顯示',
+    readMore: '閱讀全文',
+    latestBadge: '最新',
+    timelineTitle: '時間線',
+    toggleTip: '點擊展開或收合該月份文章',
+    categoriesTitle: '文章分類',
     postsUnit: '篇',
-    categoryPrefix: '分类：',
-    readingListTitle: '阅读清单',
-    readingSectionTitle: '正在研读与思考',
+    categoryPrefix: '分類：',
+    readingListTitle: '閱讀清單',
+    readingSectionTitle: '正在研讀與思考',
     mobyDickLabel: '[沉思中]',
-    llmBookLabel: '[研读中]',
-    ddiaLabel: '[复习中]',
+    llmBookLabel: '[研讀中]',
+    ddiaLabel: '[複習中]',
     fullstackLabel: '[已完成]',
-    loadingDoc: '正在解析 Markdown 文档...',
-    cannotLoadDoc: '无法加载文章内容',
-    tocTitle: '文章目录',
-    backHome: '返回首页',
-    viewTimeline: '查看时间线',
-    heat: '热度',
-    uncategorized: '未分类',
-    searchPlaceholder: '输入搜索标题或内容...',
-    searchPrompt: '输入关键词即时检索文章库 ...',
-    searchNoResult: '未找到相关文章',
-    mSearchPlaceholder: '搜索文章...',
-    bmBadgeText: 'Basic Memory 知识协同空间已上线 →',
+    loadingDoc: '正在解析 Markdown 文件',
+    cannotLoadDoc: '無法載入文章內容',
+    tocTitle: '文章目錄',
+    backHome: '返回首頁',
+    viewTimeline: '查看時間線',
+    heat: '瀏覽',
+    uncategorized: '未分類',
+    searchPlaceholder: '搜尋標題或內容',
+    searchPrompt: '輸入關鍵字即時搜尋文章',
+    searchNoResult: '找不到相關文章',
+    mSearchPlaceholder: '搜尋文章',
+    openMenu: '開啟選單',
+    searchLabel: '搜尋文章',
+    toDark: '切換為深色模式',
+    toLight: '切換為淺色模式',
+    bmBadgeText: 'Basic Memory 知識協作空間已上線 →',
     bmTitleW1: 'Knowledge',
     bmTitleW2: 'Management.',
     bmTitleSub: 'AI Native.',
-    bmLedeText: '沉淀你的笔记、决策与工作流，赋能你、你的 AI 工具与整个团队。',
-    bmTryFree: '即刻体验 ›',
-    bmSeeAction: '查看运行机制 →'
+    bmLedeText: '沉澱你的筆記、決策與工作流程，支援你、你的 AI 工具與整個團隊。',
+    bmTryFree: '立即體驗 ›',
+    bmSeeAction: '查看運作方式 →'
   },
   en: {
     home: 'Home',
@@ -65,15 +71,17 @@ const I18N_DICT = {
     prevBg: 'Previous background image',
     nextBg: 'Next background image',
     emailMe: 'Contact via Email',
-    serverNotice: 'Image server might be updating if images fail to load',
+    topicsTitle: 'Topics',
     featuredLlmTitle: 'Large Language Models',
     featuredLlmDesc: 'LLM foundations, architecture & Vibe Coding practices',
     featuredToolsTitle: 'Productivity & Tooling',
     featuredToolsDesc: 'Obsidian plugins, packet capture sync & visualization',
     featuredArchiveTitle: 'Technical Archives',
-    featuredArchiveDesc: 'Engineering insights, system architecture & automation',
-    discovery: 'Discovery',
-    allLoaded: 'All content loaded',
+    featuredArchiveDesc: 'Browse every post by month',
+    discovery: 'Latest posts',
+    allLoaded: '{n} posts, all shown',
+    readMore: 'Read post',
+    latestBadge: 'Latest',
     timelineTitle: 'Timeline',
     toggleTip: 'Click to toggle articles of this month',
     categoriesTitle: 'Categories',
@@ -95,7 +103,11 @@ const I18N_DICT = {
     searchPlaceholder: 'Search title or content...',
     searchPrompt: 'Type keywords to instantly search archive...',
     searchNoResult: 'No relevant articles found',
-    mSearchPlaceholder: 'Search articles...',
+    mSearchPlaceholder: 'Search posts',
+    openMenu: 'Open menu',
+    searchLabel: 'Search posts',
+    toDark: 'Switch to dark mode',
+    toLight: 'Switch to light mode',
     bmBadgeText: 'Basic Memory for Teams is live →',
     bmTitleW1: 'Knowledge',
     bmTitleW2: 'Management.',
@@ -135,6 +147,7 @@ class SakuraApp {
     this.setupSearch();
     this.setupBackToTop();
     this.setupMobileNav();
+    this.setupKeyboardButtons();
     this.updateActiveNav();
   }
 
@@ -208,7 +221,10 @@ class SakuraApp {
       document.body.classList.add('theme-basicmemory');
     } else if (themeId === 'bg_1') {
       document.body.classList.add('theme-sakura');
-      this.sakuraCanvas.start();
+      // 「減少動態效果」開啟時不播放飄落花瓣
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.sakuraCanvas.start();
+      }
     } else if (themeId === 'bg_2') {
       document.body.classList.add('theme-grid');
     } else if (themeId === 'bg_3') {
@@ -236,8 +252,10 @@ class SakuraApp {
     const themeToggleBtn = document.getElementById('header-theme-toggle');
     if (themeToggleBtn) {
       const isDark = document.body.classList.contains('dark');
-      themeToggleBtn.setAttribute('title', isDark ? '切换为白天主题 (Basic Memory)' : '切换为深色模式');
-      themeToggleBtn.setAttribute('aria-label', isDark ? '切换为白天主题' : '切换为深色模式');
+      const dict = I18N_DICT[this.currentLang] || I18N_DICT.zh;
+      const label = isDark ? dict.toLight : dict.toDark;
+      themeToggleBtn.setAttribute('title', label);
+      themeToggleBtn.setAttribute('aria-label', label);
     }
   }
 
@@ -291,7 +309,7 @@ class SakuraApp {
     });
 
     // 2. 更新 HTML 根节点语言标签
-    document.documentElement.lang = (lang === 'zh' ? 'zh-CN' : 'en');
+    document.documentElement.lang = (lang === 'zh' ? 'zh-TW' : 'en');
 
     // 3. 更新桌面导航栏菜单文本
     const navMapping = [
@@ -329,6 +347,21 @@ class SakuraApp {
     if (nextBtn) nextBtn.title = dict.nextBg;
     const emailLink = document.querySelector('.top-social_v2 a[href^="mailto:"]');
     if (emailLink) emailLink.title = dict.emailMe;
+
+    // 5b. 只有圖示的按鈕需要可讀名稱，讀螢幕軟體與 tooltip 才知道它做什麼
+    const searchBtn = document.querySelector('.site-top-actions .searchbox');
+    if (searchBtn) {
+      searchBtn.setAttribute('aria-label', dict.searchLabel);
+      searchBtn.title = dict.searchLabel;
+    }
+    const menuBtn = document.querySelector('.openNav');
+    if (menuBtn) menuBtn.setAttribute('aria-label', dict.openMenu);
+    const themeBtn = document.getElementById('header-theme-toggle');
+    if (themeBtn) {
+      const label = document.body.classList.contains('dark') ? dict.toLight : dict.toDark;
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.title = label;
+    }
 
     // 6. 重绘当前路由视图以实时刷新正文翻译
     if (shouldReRender) {
@@ -466,11 +499,15 @@ class SakuraApp {
       if (mainContainer) mainContainer.classList.remove('post-page-content');
       if (heroHeader) heroHeader.style.display = 'none';
       this.renderArchivesPage(mainContainer);
-    } else if (route === '/categories') {
+    } else if (route === '/categories' || route.startsWith('/categories/')) {
       document.body.classList.remove('is-home-route');
       if (mainContainer) mainContainer.classList.remove('post-page-content');
       if (heroHeader) heroHeader.style.display = 'none';
-      this.renderCategoriesPage(mainContainer);
+      // 首頁主題卡會帶分類名稱進來（#/categories/语言模型），用來預選對應分類
+      const presetCat = route.startsWith('/categories/')
+        ? decodeURIComponent(route.slice('/categories/'.length))
+        : '';
+      this.renderCategoriesPage(mainContainer, presetCat);
     } else if (route === '/readinglist') {
       document.body.classList.remove('is-home-route');
       if (mainContainer) mainContainer.classList.remove('post-page-content');
@@ -496,7 +533,7 @@ class SakuraApp {
         li.classList.add('current-menu-item');
       } else if (route === '/archives' && href === '#/archives') {
         li.classList.add('current-menu-item');
-      } else if (route === '/categories' && href === '#/categories') {
+      } else if (route.startsWith('/categories') && href === '#/categories') {
         li.classList.add('current-menu-item');
       } else if (route === '/readinglist' && href === '#/readinglist') {
         li.classList.add('current-menu-item');
@@ -506,101 +543,91 @@ class SakuraApp {
     });
   }
 
+  // 分類名稱（posts.json 內的資料值）對應到主題卡的配色代號；新增分類時在這裡補一行
+  static TOPIC_KEYS = { '语言模型': 'llm', '工具技巧': 'tools' };
+
+  // 以程式產生的封面：分類名＋流水號，不依賴外部圖床，也不會因圖片失效留白
+  renderCover(post, number) {
+    const topic = SakuraApp.TOPIC_KEYS[post.category] || 'other';
+    return `
+      <div class="post-cover" data-topic="${topic}" aria-hidden="true">
+        <span class="post-cover-cat">${post.category || ''}</span>
+        <span class="post-cover-no">No.${String(number).padStart(2, '0')}</span>
+      </div>
+    `;
+  }
+
   renderHomePage(container) {
     if (!container) return;
     const dict = I18N_DICT[this.currentLang] || I18N_DICT.zh;
+    const total = this.posts.length;
+    const countOf = (cat) => this.posts.filter(p => p.category === cat).length;
 
-    const postItemsHtml = this.posts.map((post, idx) => {
-      const isLeft = idx % 2 === 1;
-      return `
-        <article class="post post-list-thumb ${isLeft ? 'post-list-thumb-left' : ''}" itemscope="" itemtype="http://schema.org/BlogPosting">
-          <div class="post-thumb">
-            <a href="#/archives/${post.id}">
-              <img src="${post.cover}" alt="${post.title}" loading="lazy" class="lazyload" onerror="this.src='/assets/images/feature-bg.jpg'" />
-            </a>
+    // 主題卡：名稱與篇數常駐顯示，連結帶分類名稱，讓分類頁預選對應分類
+    const topics = [
+      { key: 'llm', href: '#/categories/' + encodeURIComponent('语言模型'), title: dict.featuredLlmTitle, desc: dict.featuredLlmDesc, count: countOf('语言模型') },
+      { key: 'tools', href: '#/categories/' + encodeURIComponent('工具技巧'), title: dict.featuredToolsTitle, desc: dict.featuredToolsDesc, count: countOf('工具技巧') },
+      { key: 'archive', href: '#/archives', title: dict.featuredArchiveTitle, desc: dict.featuredArchiveDesc, count: total }
+    ];
+    const topicsHtml = topics.map(t => `
+      <a class="topic-tile" data-topic="${t.key}" href="${t.href}">
+        <span class="topic-name">${t.title}</span>
+        <span class="topic-desc">${t.desc}</span>
+        <span class="topic-count">${t.count} ${dict.postsUnit}</span>
+      </a>
+    `).join('');
+
+    // posts.json 依日期新到舊排列：第一篇當精選，其餘用緊湊列表
+    // 流水號用「總數 - 索引」，讓最舊的一篇是 No.01
+    const [latest, ...rest] = this.posts;
+    const metaHtml = (post) => `
+      <span class="post-meta-cat">${post.category || dict.uncategorized}</span>
+      <span class="post-meta-sep" aria-hidden="true">·</span>
+      <span class="post-meta-views">${dict.heat} ${post.heat}</span>
+    `;
+
+    const featureHtml = latest ? `
+      <article class="post-feature" itemscope="" itemtype="http://schema.org/BlogPosting">
+        <a class="post-feature-cover" href="#/archives/${latest.id}" tabindex="-1" aria-hidden="true">
+          ${this.renderCover(latest, total)}
+        </a>
+        <div class="post-feature-body">
+          <p class="post-feature-kicker"><span class="post-badge">${dict.latestBadge}</span><time datetime="${latest.date}">${latest.date}</time></p>
+          <h3 class="post-feature-title"><a href="#/archives/${latest.id}">${latest.title}</a></h3>
+          <p class="post-feature-summary">${latest.summary}</p>
+          <p class="post-meta">${metaHtml(latest)}</p>
+          <a class="post-read-more" href="#/archives/${latest.id}" aria-label="${dict.readMore}：${latest.title}">${dict.readMore} <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    ` : '';
+
+    const rowsHtml = rest.map((post, idx) => `
+      <li>
+        <article class="post-row" itemscope="" itemtype="http://schema.org/BlogPosting">
+          <time class="post-row-date" datetime="${post.date}">${post.date}</time>
+          <div class="post-row-main">
+            <h3 class="post-row-title"><a href="#/archives/${post.id}">${post.title}</a></h3>
+            <p class="post-row-summary">${post.summary}</p>
+            <p class="post-meta">${metaHtml(post)}</p>
           </div>
-          <div class="post-content-wrap">
-            <div class="post-content">
-              <div class="post-date">
-                <i class="iconfont icon-time"></i><span>${post.date}</span>
-              </div>
-              <a href="#/archives/${post.id}" class="post-title">
-                <h3>${post.title}</h3>
-              </a>
-              <div class="post-meta">
-                <span><i class="iconfont icon-attention"></i><span>${post.heat}</span></span>
-                <span class="comments-number"><i class="iconfont icon-mark"></i><span>${post.comments}</span></span>
-                <span><i class="iconfont icon-file"></i><a href="#/categories">${post.category || dict.uncategorized}</a></span>
-              </div>
-              <div class="float-content">
-                <p>${post.summary}</p>
-                <div class="post-bottom">
-                  <a href="#/archives/${post.id}" class="button-normal"><i class="iconfont icon-caidan"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <span class="post-row-no" aria-hidden="true">No.${String(total - 1 - idx).padStart(2, '0')}</span>
         </article>
-      `;
-    }).join('');
+      </li>
+    `).join('');
 
     container.innerHTML = `
-      <div class="top-feature">
-        <h1 class="fes-title" style="font-family: 'Ubuntu', sans-serif;">
-          <i class="fa fa-anchor" aria-hidden="true"></i>
-          <span>${dict.serverNotice}</span>
-        </h1>
-        <div class="top-feature-v2">
-          <div class="the-feature square from_left_and_right">
-            <a href="#/categories">
-              <div class="img">
-                <img src="/assets/images/feature-bg.jpg" alt="${dict.featuredLlmTitle}" />
-              </div>
-              <div class="info">
-                <h3><span>${dict.featuredLlmTitle}</span></h3>
-                <p><span>${dict.featuredLlmDesc}</span></p>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="top-feature-v2">
-          <div class="the-feature square from_left_and_right">
-            <a href="#/categories">
-              <div class="img">
-                <img src="/assets/images/feature-bg.jpg" alt="${dict.featuredToolsTitle}" />
-              </div>
-              <div class="info">
-                <h3><span>${dict.featuredToolsTitle}</span></h3>
-                <p><span>${dict.featuredToolsDesc}</span></p>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="top-feature-v2">
-          <div class="the-feature square from_left_and_right">
-            <a href="#/archives">
-              <div class="img">
-                <img src="/assets/images/feature-bg.jpg" alt="${dict.featuredArchiveTitle}" />
-              </div>
-              <div class="info">
-                <h3><span>${dict.featuredArchiveTitle}</span></h3>
-                <p><span>${dict.featuredArchiveDesc}</span></p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div id="primary" class="content-area">
-        <main id="main" class="site-main" role="main">
-          <h1 class="main-title" style="font-family: 'Ubuntu', sans-serif;">
-            <i class="fa fa-envira" aria-hidden="true"></i>
-            <span>${dict.discovery}</span>
-          </h1>
-          ${postItemsHtml}
+      <h1 class="visually-hidden">Bingqing 的部落格</h1>
+      <section class="home-topics" aria-labelledby="home-topics-title">
+        <h2 class="home-section-title" id="home-topics-title">${dict.topicsTitle}</h2>
+        <div class="topic-grid">${topicsHtml}</div>
+      </section>
+      <div id="primary" class="content-area home-feed">
+        <main id="main" class="site-main" role="main" aria-labelledby="home-feed-title">
+          <h2 class="home-section-title" id="home-feed-title">${dict.discovery}</h2>
+          ${featureHtml}
+          <ol class="post-rows">${rowsHtml}</ol>
         </main>
-        <div id="pagination">
-          <a href="javascript:void(0)" class="i18n">${dict.allLoaded}</a>
-        </div>
+        <p class="feed-end">${dict.allLoaded.replace('{n}', total)}</p>
       </div>
     `;
   }
@@ -625,7 +652,7 @@ class SakuraApp {
     container.innerHTML = `
       <div class="pattern-center single-center no-select">
         <div class="pattern-attachment-img">
-          <img src="${post.cover}" alt="${post.title}" onerror="this.src='/assets/images/feature-bg.jpg'" />
+          <img src="${post.cover || '/assets/images/feature-bg.jpg'}" alt="${post.title}" onerror="this.src='/assets/images/feature-bg.jpg'" />
         </div>
         <header class="pattern-header single-header">
           <h1 class="entry-title">${post.title}</h1>
@@ -721,7 +748,7 @@ class SakuraApp {
       console.error(err);
       const articleBody = container.querySelector('.article-body');
       if (articleBody) {
-        articleBody.innerHTML = `<div class="error-msg"><p>无法加载文章内容 (${err.message})</p></div>`;
+        articleBody.innerHTML = `<div class="error-msg"><p>${dict.cannotLoadDoc} (${err.message})</p></div>`;
       }
     }
   }
@@ -894,7 +921,7 @@ class SakuraApp {
     });
   }
 
-  renderCategoriesPage(container) {
+  renderCategoriesPage(container, presetCat = '') {
     if (!container) return;
     const dict = I18N_DICT[this.currentLang] || I18N_DICT.zh;
 
@@ -954,7 +981,9 @@ class SakuraApp {
       });
     });
 
-    if (chips[0]) chips[0].click();
+    // 有指定分類就選它，找不到（或沒指定）才退回第一個
+    const preset = [...chips].find(c => c.dataset.category === presetCat);
+    (preset || chips[0])?.click();
   }
 
   renderReadingListPage(container) {
@@ -1069,15 +1098,38 @@ class SakuraApp {
     const openBtn = document.querySelector('.openNav');
     const moNav = document.getElementById('mo-nav');
     if (openBtn && moNav) {
+      // aria-expanded 跟著抽屜開關同步，讀螢幕軟體才知道選單目前狀態
+      const setOpen = (isOpen) => {
+        moNav.classList.toggle('open', isOpen);
+        openBtn.classList.toggle('open', isOpen);
+        openBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      };
       openBtn.addEventListener('click', () => {
-        moNav.classList.toggle('open');
+        setOpen(!moNav.classList.contains('open'));
       });
       document.addEventListener('click', (e) => {
         if (!moNav.contains(e.target) && !openBtn.contains(e.target)) {
-          moNav.classList.remove('open');
+          setOpen(false);
         }
       });
+      // 點選抽屜內的連結後收起抽屜，否則換頁後選單仍蓋在內容上
+      moNav.querySelectorAll('.menu a').forEach(a => {
+        a.addEventListener('click', () => setOpen(false));
+      });
     }
+  }
+
+  // 用 div[role=button] 做的按鈕預設不吃鍵盤，補上 Enter / 空白鍵觸發 click
+  setupKeyboardButtons() {
+    document.addEventListener('keydown', (e) => {
+      const el = e.target;
+      if (!(el instanceof HTMLElement)) return;
+      if (el.getAttribute('role') !== 'button' || el.tagName === 'BUTTON' || el.tagName === 'A') return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
   }
 }
 
