@@ -2716,3 +2716,301 @@ a.search-item {
     font-size: 14px;
   }
 }
+
+/* =========================================================
+   文章排版（.article-body）
+   配合 main.js enhanceArticle() 加上的 class：callout-*、lead、table-wrap、post-figure、qa
+   選擇器以 body 開頭，權重才能蓋過前面 body:not(.dark) .article-body … 的 !important 規則
+   ========================================================= */
+body .article-body {
+  --ab-accent: #30735b;
+  --ab-accent-soft: rgba(48, 115, 91, 0.08);
+  --ab-line: #e7e3dc;
+  --ab-muted: #6b6b6b;
+  --ab-text: #2f2f2f;
+  color: var(--ab-text) !important;
+}
+body.dark .article-body {
+  --ab-accent: #7cc4a4;
+  --ab-accent-soft: rgba(124, 196, 164, 0.1);
+  --ab-line: rgba(255, 255, 255, 0.12);
+  --ab-muted: #a5a8ad;
+  --ab-text: #e2e4e8;
+}
+body .article-body p {
+  margin: 0 0 1.1em;
+}
+body .article-body strong {
+  color: inherit;
+  font-weight: 650;
+}
+
+/* 標題：拿掉主題的「#」「¶」裝飾，h2 用細線分段＋松綠短條，h3 用左側色條 */
+body .article-body h1::before,
+body .article-body h1.post-heading::before,
+body .article-body h2::before,
+body .article-body h1::after,
+body .article-body h2::after,
+body .article-body h3::after {
+  content: none !important;
+}
+body .article-body h2 {
+  position: relative;
+  margin: 2.6em 0 1em !important;
+  padding: 1.1em 0 0 !important;
+  border-top: 1px solid var(--ab-line) !important;
+  font-size: 1.5em !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.01em;
+}
+/* 加 .post-heading 讓權重等於前面的 body:not(.dark) … h2:before，寫在後面才能蓋掉「# 」 */
+body .article-body h2.post-heading::before,
+body .article-body h2::before {
+  content: "" !important;
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ab-accent);
+}
+body .article-body > h2:first-of-type,
+body .article-body > .content_toast + h2 {
+  margin-top: 1.4em !important;
+}
+body .article-body h3 {
+  margin: 2em 0 0.8em !important;
+  padding: 0 0 0 12px !important;
+  border: 0 !important;
+  border-left: 3px solid var(--ab-accent) !important;
+  color: inherit !important;
+  font-size: 1.15em !important;
+  line-height: 1.5 !important;
+}
+body .article-body h4 {
+  margin: 1.6em 0 0.6em !important;
+  padding: 0 !important;
+  font-size: 1.02em !important;
+  color: var(--ab-accent) !important;
+}
+
+/* 導言：文章開頭的摘要引用 */
+body .article-body blockquote::before,
+body .article-body blockquote::after {
+  content: none !important;
+}
+body .article-body blockquote {
+  margin: 1.4em 0 !important;
+  padding: 14px 20px !important;
+  border: 0 !important;
+  border-left: 3px solid var(--ab-line) !important;
+  border-radius: 0 10px 10px 0 !important;
+  background: transparent !important;
+  color: var(--ab-muted) !important;
+}
+body .article-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+body .article-body blockquote.lead {
+  padding: 18px 22px !important;
+  border-left: 0 !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, var(--ab-accent-soft), rgba(60, 131, 246, 0.06)) !important;
+  color: var(--ab-text) !important;
+  font-size: 1.04em;
+  line-height: 1.8;
+}
+
+/* 提示框：五種類型各自的底色與左側色條，標題獨立一行 */
+body .article-body blockquote.callout {
+  --c-color: #5b6470;
+  --c-bg: rgba(91, 100, 112, 0.07);
+  padding: 14px 18px 14px 20px !important;
+  border-left: 4px solid var(--c-color) !important;
+  border-radius: 0 12px 12px 0 !important;
+  background: var(--c-bg) !important;
+  color: var(--ab-text) !important;
+}
+body .article-body blockquote.callout-warning { --c-color: #c98a12; --c-bg: rgba(232, 168, 36, 0.1); }
+body .article-body blockquote.callout-danger  { --c-color: #c4473a; --c-bg: rgba(214, 79, 64, 0.08); }
+body .article-body blockquote.callout-info    { --c-color: #2f6fbd; --c-bg: rgba(60, 131, 246, 0.08); }
+body .article-body blockquote.callout-tip     { --c-color: #30735b; --c-bg: rgba(48, 115, 91, 0.09); }
+body .article-body blockquote.callout-success { --c-color: #2e8b57; --c-bg: rgba(46, 139, 87, 0.08); }
+body.dark .article-body blockquote.callout-warning { --c-color: #f0b84a; }
+body.dark .article-body blockquote.callout-danger  { --c-color: #f07a6e; }
+body.dark .article-body blockquote.callout-info    { --c-color: #79a9ec; }
+body.dark .article-body blockquote.callout-tip,
+body.dark .article-body blockquote.callout-success { --c-color: #7cc4a4; }
+body .article-body .callout-title {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--c-color);
+  font-size: 0.98em;
+  letter-spacing: 0.02em;
+}
+body .article-body blockquote.callout ul,
+body .article-body blockquote.callout ol {
+  margin: 6px 0 0 !important;
+}
+
+/* 表格：外框圓角、表頭底色、細分隔線；窄螢幕在容器內橫向捲動 */
+body .article-body .table-wrap {
+  margin: 1.4em 0;
+  overflow-x: auto;
+  border: 1px solid var(--ab-line);
+  border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+body .article-body .table-wrap table {
+  display: table !important;
+  width: 100%;
+  margin: 0 !important;
+  border: 0 !important;
+  border-collapse: collapse;
+  font-size: 0.93em;
+  line-height: 1.65;
+}
+body .article-body .table-wrap th,
+body .article-body .table-wrap td {
+  padding: 10px 14px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ab-line) !important;
+  text-align: left !important;
+  vertical-align: top;
+}
+body .article-body .table-wrap thead th {
+  border-top: 0 !important;
+  background: var(--ab-accent-soft);
+  color: var(--ab-text);
+  font-weight: 650;
+  white-space: nowrap;
+}
+body .article-body .table-wrap tbody tr:hover {
+  background: rgba(127, 127, 127, 0.05);
+}
+body .article-body .table-wrap td:first-child {
+  font-weight: 550;
+}
+
+/* 清單：拿掉主題的虛線外框，項目符號改松綠色 */
+body .article-body ul,
+body .article-body ol {
+  margin: 0.6em 0 1.2em !important;
+  padding: 0 0 0 1.5em !important;
+  border: 0 !important;
+  color: inherit !important;
+}
+body .article-body li {
+  padding: 3px 0 !important;
+}
+body .article-body li::marker {
+  color: var(--ab-accent);
+}
+
+/* 折疊題目：問答卡片，展開時右側 + 轉成 × */
+body .article-body details.qa {
+  margin: 10px 0;
+  border: 1px solid var(--ab-line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+body .article-body details.qa:hover,
+body .article-body details.qa[open] {
+  border-color: var(--ab-accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+body .article-body details.qa > summary {
+  position: relative;
+  padding: 14px 48px 14px 18px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.6;
+}
+body .article-body details.qa > summary::-webkit-details-marker {
+  display: none;
+}
+body .article-body details.qa > summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  color: var(--ab-accent);
+  font-size: 1.4em;
+  font-weight: 400;
+  transition: transform 0.25s;
+}
+body .article-body details.qa[open] > summary::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+body .article-body details.qa > *:not(summary) {
+  margin-left: 18px !important;
+  margin-right: 18px !important;
+}
+body .article-body details.qa[open] > summary {
+  border-bottom: 1px dashed var(--ab-line);
+  margin-bottom: 12px;
+}
+
+/* 圖片與圖說 */
+body .article-body .post-figure {
+  margin: 1.8em 0;
+  text-align: center;
+}
+body .article-body .post-figure img {
+  margin: 0 auto !important;
+  border: 1px solid var(--ab-line);
+}
+body .article-body .post-figure figcaption {
+  margin-top: 10px;
+  color: var(--ab-muted);
+  font-size: 0.86em;
+}
+
+/* 高亮：螢光筆效果（只塗下半部） */
+body .article-body mark {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: linear-gradient(transparent 55%, rgba(255, 205, 80, 0.55) 55%);
+  color: inherit;
+}
+body.dark .article-body mark {
+  background: linear-gradient(transparent 55%, rgba(240, 184, 74, 0.35) 55%);
+}
+
+/* 分隔線：漸層細線取代主題的「...」 */
+body .article-body hr {
+  height: 1px !important;
+  margin: 2.4em 0 !important;
+  border: 0 !important;
+  background: linear-gradient(to right, transparent, var(--ab-line) 20%, var(--ab-line) 80%, transparent) !important;
+}
+body .article-body hr::before {
+  content: none !important;
+}
+
+@media (max-width: 768px) {
+  body .article-body h2 {
+    font-size: 1.3em !important;
+  }
+  body .article-body blockquote.callout,
+  body .article-body blockquote.lead {
+    padding: 12px 14px !important;
+  }
+  body .article-body details.qa > summary {
+    padding: 12px 40px 12px 14px;
+  }
+  body .article-body details.qa > *:not(summary) {
+    margin-left: 14px !important;
+    margin-right: 14px !important;
+  }
+}
+
+/* 表格內的程式碼（設定名、指令）不從字中間斷開；太寬時由 .table-wrap 橫向捲動 */
+body .article-body .table-wrap code {
+  white-space: nowrap;
+  word-break: keep-all !important;
+}

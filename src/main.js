@@ -688,6 +688,59 @@ class SakuraApp {
       </section>`;
   }
 
+  // 文章排版增強：只加 class 與外層容器，不改文字內容；樣式在 blog-enhancements.css「文章排版」段落
+  enhanceArticle(root) {
+    // 1. 提示框：引用區塊第一行是「**emoji 標題**」時，依 emoji 分類上色
+    const calloutTypes = [
+      ['⚠️', 'warning'], ['⛔', 'danger'], ['❌', 'danger'], ['ℹ️', 'info'],
+      ['💡', 'tip'], ['✅', 'success'], ['📖', 'note'], ['📝', 'note'], ['📌', 'note'], ['❓', 'note']
+    ];
+    let seenHeading = false;
+    for (const el of root.children) {
+      if (/^H[1-3]$/.test(el.tagName)) seenHeading = true;
+      if (el.tagName !== 'BLOCKQUOTE') continue;
+      const title = el.querySelector(':scope > p:first-child > strong:first-child');
+      const label = title ? title.textContent.trim() : '';
+      const hit = calloutTypes.find(([emoji]) => label.startsWith(emoji));
+      if (hit) {
+        el.classList.add('callout', `callout-${hit[1]}`);
+        title.classList.add('callout-title');
+        // 標題後的 <br>（Markdown 換行）改由區塊排版處理，避免多出一行空白
+        if (title.nextSibling && title.nextSibling.nodeName === 'BR') title.nextSibling.remove();
+      } else if (!seenHeading) {
+        // 第一個標題之前的一般引用：當作導言
+        el.classList.add('lead');
+      }
+    }
+
+    // 2. 表格外包容器：窄螢幕可橫向捲動，圓角邊框也畫在容器上
+    root.querySelectorAll('table').forEach(table => {
+      if (table.parentElement.classList.contains('table-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.replaceWith(wrap);
+      wrap.appendChild(table);
+    });
+
+    // 3. 單獨成段的圖片 → <figure>，以 alt 作為圖說
+    root.querySelectorAll('p > img:only-child').forEach(img => {
+      const p = img.parentElement;
+      if (p.textContent.trim()) return;
+      const figure = document.createElement('figure');
+      figure.className = 'post-figure';
+      figure.appendChild(img);
+      if (img.alt) {
+        const caption = document.createElement('figcaption');
+        caption.textContent = img.alt;
+        figure.appendChild(caption);
+      }
+      p.replaceWith(figure);
+    });
+
+    // 4. 折疊題目：加 class 套用問答卡片樣式
+    root.querySelectorAll('details').forEach(d => d.classList.add('qa'));
+  }
+
   // 文章開頭兩條提示：上次編輯時間（超過一年加註過時警告）、字數與預估閱讀時間；右側 × 可關閉
   insertPostNotices(articleBody, post) {
     const dict = I18N_DICT[this.currentLang] || I18N_DICT.zh;
@@ -792,6 +845,7 @@ class SakuraApp {
       const articleBody = container.querySelector('.article-body');
       if (articleBody) {
         articleBody.innerHTML = html;
+        this.enhanceArticle(articleBody);
         this.insertPostNotices(articleBody, post);
       }
 
@@ -1041,7 +1095,7 @@ class SakuraApp {
       <div class="category-page-container">
         <div class="pattern-center no-select">
           <div class="pattern-attachment-img">
-            <img src="/assets/images/feature-bg.jpg" alt="${dict.categoriesTitle}" />
+            <img src="${this.randomImg(902)}" alt="${dict.categoriesTitle}" onerror="this.src='/assets/images/feature-bg.jpg'" />
           </div>
           <header class="pattern-header">
             <h1 class="entry-title">${dict.categoriesTitle}</h1>
@@ -1090,7 +1144,7 @@ class SakuraApp {
     container.innerHTML = `
       <div class="pattern-center no-select">
         <div class="pattern-attachment-img">
-          <img src="/assets/images/feature-bg.jpg" alt="${dict.readingListTitle}" />
+          <img src="${this.randomImg(903)}" alt="${dict.readingListTitle}" onerror="this.src='/assets/images/feature-bg.jpg'" />
         </div>
         <header class="pattern-header">
           <h1 class="entry-title">${dict.readingListTitle}</h1>

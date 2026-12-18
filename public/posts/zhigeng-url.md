@@ -6,7 +6,7 @@ tags: ["知更实战训练", "网络基础知识", "URL"]
 heat: 0
 comments: 0
 summary: "6 个知识点、27 个任务：拆解网址结构、协议与域名，学会判断一条网址真正连到哪里"
-cover: "/assets/images/posts/zhigeng-url/whiteboard-url-parts.png"
+cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 ---
 
 > 6 个知识点｜27 个任务全部完成｜难度 ➜ 入门｜学完能判断一条网址真正连到哪里
@@ -444,16 +444,22 @@ cover: "/assets/images/posts/zhigeng-url/whiteboard-url-parts.png"
 **步骤 2**：按 `⌥ Option`＋`⌘ Command`＋`I` ➜ 打开**开发者工具**（浏览器自带的检查面板）
 
 **步骤 3**：点 ① **Network**（网络）➜ 在浏览器地址栏输入 `https://example.com` 按 Enter ➜ 列表里会出现 ②。一行就是一次“请求＋响应”
+
 ![Network 列表](/assets/images/posts/zhigeng-url/network-list.png)
+
 - 第二行 `s.js` 就是 6.8 说的“再发请求去拿”的 JavaScript 文件
 
 **步骤 4**：点 `example.com` 那一行 ➜ 选 ① **Headers**（请求头和响应头）
+
 ![看 Headers](/assets/images/posts/zhigeng-url/network-headers.png)
+
 - ② `Request Method`（请求方法）是 `GET`，`Status Code`（状态码）是 `200`
 - ③ `Remote Address`（对方地址）是 IP 加端口。这里的 `198.18` 开头是代理软件给的假 IP，正好对应 6.3 的提醒；`443` 是 HTTPS 的默认端口
 
 **步骤 5**：选 ① **Timing**（时间）➜ 看每一步花多久
+
 ![看 Timing](/assets/images/posts/zhigeng-url/network-timing.png)
+
 - ② `DNS lookup` ＝ 6.2 域名解析
 - ③ `Initial connection` ＝ 6.4 建立连接，`SSL` ＝ 谈加密（包含在建立连接里）
 - ④ `Waiting for server response` ＝ 6.6 等服务器处理

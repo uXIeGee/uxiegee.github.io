@@ -7,8 +7,19 @@
     "heat": 0,
     "comments": 0,
     "summary": "6 个知识点、27 个任务：拆解网址结构、协议与域名，学会判断一条网址真正连到哪里",
-    "cover": "/assets/images/posts/zhigeng-url/whiteboard-url-parts.png",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
     "file": "/posts/zhigeng-url.md"
+  },
+  {
+    "id": "claude-browser-computer-manual",
+    "title": "浏览器与电脑操作手册：让 Claude Code 每次都选对工具",
+    "date": "2026-12-10",
+    "category": "工具技巧",
+    "heat": 0,
+    "comments": 0,
+    "summary": "一张表分清 agent-browser、AppleScript、obu、Computer Use 各管什么，附可直接复制的指令、安全习惯，以及让开局上下文变轻的精简配置",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/claude-browser-computer-manual.md"
   },
   {
     "id": "datawhalevibecoding03",
