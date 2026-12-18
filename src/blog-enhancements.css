@@ -2590,3 +2590,129 @@ body.dark #content:has(.category-page-container) {
     font-size: 13.5px !important;
   }
 }
+
+/* =========================================================
+   對齊參考站：首頁特色卡片、文章提示列、上下篇卡片、搜尋結果頁、手機抽屜
+   基礎樣式沿用主題 sakura-style.css，這裡只補配色與差異
+   ========================================================= */
+
+/* 特色卡片：隨機圖比例不固定，以 cover 填滿避免變形 */
+.the-feature img {
+  object-fit: cover;
+}
+
+/* 文章開頭提示列：主題提供版型與 hover 放大動畫（content_toast_hover），這裡補配色 */
+.article-body .content_toast {
+  border-radius: 5px;
+  color: #fff;
+  font-size: 15px;
+  line-height: 22px;
+  cursor: default;
+}
+.article-body .content_toast.last_time {
+  background-color: rgba(239, 206, 201, 1);
+}
+.article-body .content_toast.word_count {
+  background-color: rgba(167, 210, 226, 1);
+}
+.article-body .content_toast b {
+  font-weight: 700;
+}
+.article-body .content_toast i {
+  margin-left: 12px;
+  opacity: 0.9;
+}
+
+/* 上下篇卡片：主題提供左右排版與背景變亮；hover 另加與提示列相同的 1.01 倍放大 */
+.post-squares.nextprev {
+  border-radius: 12px;
+  margin: 40px 0 10px;
+}
+.post-squares.nextprev .post-nepre {
+  transition: transform 0.5s ease;
+}
+.post-squares.nextprev .post-nepre:hover {
+  transform: scale(1.01);
+}
+.post-squares.nextprev h3 {
+  color: #fff !important;
+  margin: 12px 0 10px !important;
+}
+.post-squares.nextprev .label {
+  color: rgba(255, 255, 255, 0.75) !important;
+  letter-spacing: 0.05em;
+}
+
+/* 搜尋結果頁：版面對齊參考站的圓形縮圖列表 */
+.search-page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 100px 20px 40px;
+}
+.search-page-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.search-page-header .cat-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+.search-page-count {
+  color: #999;
+  font-size: 14px;
+}
+.search-page .post-list {
+  margin-bottom: 40px;
+}
+.search-page .post-list .p-time {
+  color: #999;
+  font-size: 13px;
+  margin: 4px 0 0 17%;
+}
+.search-page .post-list .search-snippet {
+  min-height: 0;
+  font-size: 14px;
+  color: #888;
+}
+.search-page .post-list .post-more {
+  text-align: right;
+}
+.search-page mark,
+.search-results-box mark {
+  background: rgba(254, 150, 0, 0.25);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+a.search-item {
+  display: block;
+  text-decoration: none;
+}
+
+/* 手機抽屜（主題於 ≤860px 啟用）：抽屜改為固定於視窗，寬度與內容區右移同步做 0.5s 動畫 */
+@media (max-width: 860px) {
+  #mo-nav {
+    position: fixed !important;
+    height: 100% !important;
+    transition: width 0.5s ease;
+  }
+  .search-page {
+    padding-top: 70px;
+  }
+  .search-page .post-list .p-time {
+    margin-left: 65px;
+  }
+  /* 主題在窄螢幕把 .post-list p 固定為 30px 高，摘要與命中摘錄會被裁切 */
+  .search-page .post-list p {
+    height: auto;
+    overflow: visible;
+  }
+  /* 提示列在窄螢幕允許換行，避免長句被裁掉 */
+  .article-body .content_toast {
+    height: auto;
+    white-space: normal;
+    word-break: normal;
+    font-size: 14px;
+  }
+}

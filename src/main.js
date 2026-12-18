@@ -3,6 +3,26 @@ import { SakuraCanvas } from './sakura-canvas.js';
 import { DitherBackground } from './dither-background.js';
 import { TimelineKnowledgeGraph } from './timeline-graph.js';
 
+// 以 {key} 佔位符組字串，例如 fmt('共 {n} 篇', { n: 3 })
+const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
+
+// 使用者輸入（搜尋關鍵字來自網址 hash）寫進 innerHTML 前一律跳脫，避免 XSS
+const escapeHtml = (str) => String(str).replace(/[&<>"']/g, c => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Markdown 轉純文字供全文搜尋：保留程式碼與連結文字，去掉語法符號與 HTML 標籤
+const stripMarkdown = (md) => md
+  .replace(/^---[\s\S]*?---\s*/, '')           // front matter
+  .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')      // 圖片 → alt
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')       // 連結 → 文字
+  .replace(/<[^>]+>/g, ' ')                    // HTML 標籤
+  .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, '') // 標題、引用、清單符號
+  .replace(/[`*_~|]/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+
 const I18N_DICT = {
   zh: {
     home: '首页',
@@ -45,6 +65,26 @@ const I18N_DICT = {
     searchPlaceholder: '输入搜索标题或内容...',
     searchPrompt: '输入关键词即时检索文章库 ...',
     searchNoResult: '未找到相关文章',
+    searchResultTitle: '关于“{q}”的搜索结果',
+    searchLoading: '正在检索全文...',
+    searchHitCount: '共找到 {n} 篇相关文章',
+    publishedAt: '发布于',
+    featureTimelineDesc: '按时间回溯每一篇文章与思考轨迹',
+    featureCategoriesDesc: 'LLM 原理、工具技巧与工程实践分类浏览',
+    featureReadingDesc: '正在研读的书单与阅读进度',
+    prevPost: 'Previous Post',
+    nextPost: 'Next Post',
+    lastEditNotice: '文章内容上次编辑时间于 <b>{t}</b>。',
+    staleNotice: '文章内容已经很陈旧了，也许不再适用！',
+    wordCountNotice: '文章共 <b>{n}</b> 字，阅读完预计需要 <b>{t}</b>。',
+    lengthOkNotice: '文章篇幅适中，可以放心阅读。',
+    lengthLongNotice: '文章篇幅较长，建议收藏后分段阅读。',
+    agoYears: '{n} 年前',
+    agoMonths: '{n} 月前',
+    agoDays: '{n} 天前',
+    agoToday: '今天',
+    durSec: '{s} 秒',
+    durMinSec: '{m} 分钟 {s} 秒',
     mSearchPlaceholder: '搜索文章...',
     bmBadgeText: 'Basic Memory 知识协同空间已上线 →',
     bmTitleW1: 'Knowledge',
@@ -95,6 +135,26 @@ const I18N_DICT = {
     searchPlaceholder: 'Search title or content...',
     searchPrompt: 'Type keywords to instantly search archive...',
     searchNoResult: 'No relevant articles found',
+    searchResultTitle: 'Search results for “{q}”',
+    searchLoading: 'Searching full text...',
+    searchHitCount: '{n} matching articles',
+    publishedAt: 'Published',
+    featureTimelineDesc: 'Every post and train of thought, in chronological order',
+    featureCategoriesDesc: 'Browse LLM notes, tooling tips and engineering practice',
+    featureReadingDesc: 'Books on the desk and reading progress',
+    prevPost: 'Previous Post',
+    nextPost: 'Next Post',
+    lastEditNotice: 'This post was last edited <b>{t}</b>.',
+    staleNotice: 'The content is quite old and may no longer apply!',
+    wordCountNotice: 'This post has <b>{n}</b> characters, about <b>{t}</b> to read.',
+    lengthOkNotice: 'Moderate length, enjoy reading.',
+    lengthLongNotice: 'A long read, consider bookmarking it.',
+    agoYears: '{n} years ago',
+    agoMonths: '{n} months ago',
+    agoDays: '{n} days ago',
+    agoToday: 'today',
+    durSec: '{s} sec',
+    durMinSec: '{m} min {s} sec',
     mSearchPlaceholder: 'Search articles...',
     bmBadgeText: 'Basic Memory for Teams is live →',
     bmTitleW1: 'Knowledge',
@@ -114,6 +174,9 @@ class SakuraApp {
     this.currentTheme = localStorage.getItem('sakura_theme') || 'bg_0'; // 默认白天模式 (DitherBackground)
     this.currentLang = localStorage.getItem('sakura_site_lang') || 'zh'; // 默认简体中文
     this.heroIndex = 0;
+    // 每次載入頁面產生新種子：隨機圖網址每次重新整理都不同，瀏覽器不會沿用快取的同一張圖
+    this.imgSeed = Date.now();
+    this._searchIndexPromise = null; // 全文索引只建一次，之後重複使用
     this.timelineGraph = null;
     this.heroBgs = [
       'https://imgapi.xl0408.top/index.php?home=home&type=url&itype=image',
@@ -471,6 +534,13 @@ class SakuraApp {
       if (mainContainer) mainContainer.classList.remove('post-page-content');
       if (heroHeader) heroHeader.style.display = 'none';
       this.renderCategoriesPage(mainContainer);
+    } else if (route.startsWith('/search/')) {
+      document.body.classList.remove('is-home-route');
+      if (mainContainer) mainContainer.classList.remove('post-page-content');
+      if (heroHeader) heroHeader.style.display = 'none';
+      let keyword = route.slice('/search/'.length);
+      try { keyword = decodeURIComponent(keyword); } catch (e) { /* 保留原字串 */ }
+      this.renderSearchPage(mainContainer, keyword);
     } else if (route === '/readinglist') {
       document.body.classList.remove('is-home-route');
       if (mainContainer) mainContainer.classList.remove('post-page-content');
@@ -544,51 +614,34 @@ class SakuraApp {
       `;
     }).join('');
 
+    // 三張特色卡片：標題固定英文，點擊進入對應頁面；hover 沿用主題 from_left_and_right 效果
+    const features = [
+      { href: '#/archives', title: 'Timeline', desc: dict.featureTimelineDesc },
+      { href: '#/categories', title: 'Categories', desc: dict.featureCategoriesDesc },
+      { href: '#/readinglist', title: 'Reading List', desc: dict.featureReadingDesc }
+    ];
+    const featureHtml = features.map((f, i) => `
+        <div class="top-feature-v2">
+          <div class="the-feature square from_left_and_right">
+            <a href="${f.href}">
+              <div class="img">
+                <img src="${this.randomImg(901 + i)}" alt="${f.title}" onerror="this.src='/assets/images/feature-bg.jpg'" />
+              </div>
+              <div class="info">
+                <h3><span>${f.title}</span></h3>
+                <p><span>${f.desc}</span></p>
+              </div>
+            </a>
+          </div>
+        </div>`).join('');
+
     container.innerHTML = `
       <div class="top-feature">
         <h1 class="fes-title" style="font-family: 'Ubuntu', sans-serif;">
           <i class="fa fa-anchor" aria-hidden="true"></i>
           <span>${dict.serverNotice}</span>
         </h1>
-        <div class="top-feature-v2">
-          <div class="the-feature square from_left_and_right">
-            <a href="#/categories">
-              <div class="img">
-                <img src="/assets/images/feature-bg.jpg" alt="${dict.featuredLlmTitle}" />
-              </div>
-              <div class="info">
-                <h3><span>${dict.featuredLlmTitle}</span></h3>
-                <p><span>${dict.featuredLlmDesc}</span></p>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="top-feature-v2">
-          <div class="the-feature square from_left_and_right">
-            <a href="#/categories">
-              <div class="img">
-                <img src="/assets/images/feature-bg.jpg" alt="${dict.featuredToolsTitle}" />
-              </div>
-              <div class="info">
-                <h3><span>${dict.featuredToolsTitle}</span></h3>
-                <p><span>${dict.featuredToolsDesc}</span></p>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="top-feature-v2">
-          <div class="the-feature square from_left_and_right">
-            <a href="#/archives">
-              <div class="img">
-                <img src="/assets/images/feature-bg.jpg" alt="${dict.featuredArchiveTitle}" />
-              </div>
-              <div class="info">
-                <h3><span>${dict.featuredArchiveTitle}</span></h3>
-                <p><span>${dict.featuredArchiveDesc}</span></p>
-              </div>
-            </a>
-          </div>
-        </div>
+        ${featureHtml}
       </div>
       <div id="primary" class="content-area">
         <main id="main" class="site-main" role="main">
@@ -603,6 +656,79 @@ class SakuraApp {
         </div>
       </div>
     `;
+  }
+
+  // 隨機圖：同一服務依 postid 回傳隨機圖片；不同 slot 讓同頁多張圖各自不同，種子讓每次重新整理都換圖
+  randomImg(slot) {
+    return `https://imgapi.xl0408.top/index.php?postid=${slot}&type=url&itype=image&t=${this.imgSeed}`;
+  }
+
+  // 上下篇導覽：posts.json 依新到舊排序，所以 Previous（較舊）是 idx + 1，Next（較新）是 idx - 1
+  renderPostNav(postId) {
+    const dict = I18N_DICT[this.currentLang] || I18N_DICT.zh;
+    const idx = this.posts.findIndex(p => p.id === postId);
+    if (idx < 0) return '';
+    const older = this.posts[idx + 1];
+    const newer = this.posts[idx - 1];
+    if (!older && !newer) return '';
+    // 只有一側時改為整列寬度，避免半寬卡片旁留空
+    const width = (older && newer) ? 'half' : 'full';
+    const card = (post, side, label, slot) => `
+      <div class="post-nepre ${width} ${side}">
+        <a href="#/archives/${post.id}" rel="${side === 'previous' ? 'prev' : 'next'}">
+          <div class="background" style="background-image:url('${this.randomImg(slot)}')"></div>
+          <span class="label">${label}</span>
+          <div class="info"><h3>${escapeHtml(post.title)}</h3><hr></div>
+        </a>
+      </div>`;
+    return `
+      <section class="post-squares nextprev">
+        ${older ? card(older, 'previous', dict.prevPost, 801) : ''}
+        ${newer ? card(newer, 'next', dict.nextPost, 802) : ''}
+      </section>`;
+  }
+
+  // 文章開頭兩條提示：上次編輯時間（超過一年加註過時警告）、字數與預估閱讀時間；右側 × 可關閉
+  insertPostNotices(articleBody, post) {
+    const dict = I18N_DICT[this.currentLang] || I18N_DICT.zh;
+
+    // 編輯時間：posts.json 可選填 updated，未填則用發布日期
+    const edited = new Date(post.updated || post.date);
+    let agoText = '';
+    let isStale = false;
+    if (!Number.isNaN(edited.getTime())) {
+      const days = Math.max(0, Math.floor((Date.now() - edited.getTime()) / 86400000));
+      isStale = days >= 365;
+      if (days >= 365) agoText = fmt(dict.agoYears, { n: Math.floor(days / 365) });
+      else if (days >= 30) agoText = fmt(dict.agoMonths, { n: Math.floor(days / 30) });
+      else if (days >= 1) agoText = fmt(dict.agoDays, { n: days });
+      else agoText = dict.agoToday;
+    }
+
+    // 字數：正文去掉所有空白後的字元數（中英文都以字元計）；閱讀速度約每秒 10 字
+    const chars = articleBody.textContent.replace(/\s+/g, '').length;
+    const secs = Math.max(1, Math.ceil(chars / 10));
+    const durText = secs < 60
+      ? fmt(dict.durSec, { s: secs })
+      : fmt(dict.durMinSec, { m: Math.floor(secs / 60), s: secs % 60 });
+    const lengthTip = secs > 600 ? dict.lengthLongNotice : dict.lengthOkNotice;
+
+    const toasts = [];
+    if (agoText) {
+      toasts.push(`<div class="last_time content_toast">${fmt(dict.lastEditNotice, { t: agoText })}${isStale ? dict.staleNotice : ''}<i class="fa fa-times" aria-hidden="true"></i></div>`);
+    }
+    toasts.push(`<div class="word_count content_toast">${fmt(dict.wordCountNotice, { n: chars, t: durText })}${lengthTip}<i class="fa fa-times" aria-hidden="true"></i></div>`);
+    articleBody.insertAdjacentHTML('afterbegin', toasts.join(''));
+
+    // 點 × 先播放主題的 hide 收合動畫，結束後移除節點
+    articleBody.querySelectorAll('.content_toast > .fa-times').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const toast = btn.parentElement;
+        toast.classList.add('hide');
+        toast.addEventListener('animationend', () => toast.remove(), { once: true });
+        setTimeout(() => toast.remove(), 700); // 保險：動畫事件未觸發時仍會移除
+      });
+    });
   }
 
   async renderPostPage(container, postId) {
@@ -652,10 +778,7 @@ class SakuraApp {
               </nav>
             </aside>
           </div>
-          <div class="post-footer-nav">
-            <a href="#/" class="back-link"><i class="fa fa-arrow-left"></i> ${dict.backHome}</a>
-            <a href="#/archives" class="back-link">${dict.viewTimeline} <i class="fa fa-arrow-right"></i></a>
-          </div>
+          ${this.renderPostNav(postId)}
         </main>
       </div>
     `;
@@ -667,7 +790,10 @@ class SakuraApp {
       const { html, toc } = renderMarkdown(text);
 
       const articleBody = container.querySelector('.article-body');
-      if (articleBody) articleBody.innerHTML = html;
+      if (articleBody) {
+        articleBody.innerHTML = html;
+        this.insertPostNotices(articleBody, post);
+      }
 
       const tocContainer = container.querySelector('#toc-list');
       const tocSidebar = container.querySelector('.academic-toc-sidebar');
@@ -984,6 +1110,91 @@ class SakuraApp {
     `;
   }
 
+  // 全文索引：第一次搜尋時才抓取全部 Markdown 並轉成純文字，之後重複使用同一份
+  buildSearchIndex() {
+    if (!this._searchIndexPromise) {
+      this._searchIndexPromise = Promise.all(this.posts.map(async (post) => {
+        let text = '';
+        try {
+          const res = await fetch(post.file);
+          if (res.ok) text = stripMarkdown(await res.text());
+        } catch (e) { /* 單篇抓取失敗時只用標題與摘要比對 */ }
+        return { post, text };
+      }));
+    }
+    return this._searchIndexPromise;
+  }
+
+  // 以空白切出多個關鍵字，全部命中才算符合（不分大小寫）；標題命中的排在前面
+  async searchPosts(keyword) {
+    const terms = keyword.toLowerCase().split(/\s+/).filter(Boolean);
+    if (terms.length === 0) return [];
+    const index = await this.buildSearchIndex();
+    const results = [];
+    for (const { post, text } of index) {
+      const meta = [post.title, post.summary, post.category].filter(Boolean).join(' ');
+      const haystack = (meta + ' ' + text).toLowerCase();
+      if (!terms.every(t => haystack.includes(t))) continue;
+      const titleHits = terms.filter(t => post.title.toLowerCase().includes(t)).length;
+      results.push({ post, score: titleHits, snippet: this.makeSnippet(text, terms) });
+    }
+    // 分數相同時維持 posts.json 的新到舊順序（Array.sort 為穩定排序）
+    return results.sort((a, b) => b.score - a.score);
+  }
+
+  // 取第一個命中位置前後各約 40 字作為摘錄，並以 <mark> 標示關鍵字（先跳脫再標示，避免 XSS）
+  makeSnippet(text, terms) {
+    const lower = text.toLowerCase();
+    const pos = terms.map(t => lower.indexOf(t)).filter(i => i >= 0).sort((a, b) => a - b)[0];
+    if (pos === undefined) return '';
+    const start = Math.max(0, pos - 40);
+    const end = Math.min(text.length, pos + 60);
+    let html = escapeHtml(text.slice(start, end));
+    const pattern = new RegExp(terms.map(t => escapeRegExp(escapeHtml(t))).join('|'), 'gi');
+    html = html.replace(pattern, m => `<mark>${m}</mark>`);
+    return (start > 0 ? '…' : '') + html + (end < text.length ? '…' : '');
+  }
+
+  // 搜尋結果頁：版面對齊參考站（圓形縮圖、標題、發布日期、摘要），另加命中摘錄
+  async renderSearchPage(container, keyword) {
+    if (!container) return;
+    const dict = I18N_DICT[this.currentLang] || I18N_DICT.zh;
+    const safeKeyword = escapeHtml(keyword);
+    container.innerHTML = `
+      <div class="search-page">
+        <header class="search-page-header">
+          <h1 class="cat-title">${fmt(dict.searchResultTitle, { q: safeKeyword })}</h1>
+          <p class="search-page-count">${dict.searchLoading}</p>
+        </header>
+        <div class="search-page-list"></div>
+      </div>`;
+
+    const results = await this.searchPosts(keyword);
+    // 等待期間使用者可能已切到別頁，此時不覆寫畫面
+    if (!container.querySelector('.search-page-list')) return;
+    container.querySelector('.search-page-count').textContent =
+      results.length ? fmt(dict.searchHitCount, { n: results.length }) : dict.searchNoResult;
+    container.querySelector('.search-page-list').innerHTML = results.map(({ post, snippet }) => `
+      <article class="post post-list">
+        <div class="post-entry">
+          <div class="feature">
+            <a href="#/archives/${post.id}">
+              <div class="overlay"><i class="iconfont icon-text"></i></div>
+              <img src="${post.cover}" alt="${escapeHtml(post.title)}" loading="lazy" onerror="this.src='/assets/images/feature-bg.jpg'" />
+            </a>
+          </div>
+          <h1 class="entry-title"><a href="#/archives/${post.id}">${escapeHtml(post.title)}</a></h1>
+          <div class="p-time"><i class="iconfont icon-time"></i><span>${dict.publishedAt} ${post.date}</span></div>
+          <p>${escapeHtml(post.summary || '')}</p>
+          ${snippet ? `<p class="search-snippet">${snippet}</p>` : ''}
+          <footer class="entry-footer">
+            <div class="post-more"><a href="#/archives/${post.id}"><i class="iconfont icon-caidan"></i></a></div>
+          </footer>
+        </div>
+        <hr>
+      </article>`).join('');
+  }
+
   setupSearch() {
     const searchToggles = document.querySelectorAll('.js-toggle-search');
     const searchForm = document.querySelector('.js-search');
@@ -1022,31 +1233,48 @@ class SakuraApp {
       searchForm.querySelector('.search-form__inner').appendChild(resultBox);
     }
 
-    searchInput.addEventListener('input', () => {
+    // 即時結果：全文比對；用遞增序號丟棄較慢返回的舊查詢，避免結果閃回
+    let querySeq = 0;
+    searchInput.addEventListener('input', async () => {
       const dict = I18N_DICT[this.currentLang] || I18N_DICT.zh;
-      const q = searchInput.value.trim().toLowerCase();
+      const q = searchInput.value.trim();
+      const seq = ++querySeq;
       if (!q) {
         resultBox.innerHTML = '';
         return;
       }
-      const matches = this.posts.filter(p =>
-        p.title.toLowerCase().includes(q) ||
-        (p.summary && p.summary.toLowerCase().includes(q)) ||
-        (p.category && p.category.toLowerCase().includes(q))
-      );
+      const results = await this.searchPosts(q);
+      if (seq !== querySeq) return;
 
-      if (matches.length === 0) {
+      if (results.length === 0) {
         resultBox.innerHTML = `<div class="no-result">${dict.searchNoResult}</div>`;
       } else {
-        resultBox.innerHTML = matches.map(m => `
-          <div class="search-item" onclick="window.location.hash='#/archives/${m.id}'; document.querySelector('.search_close').click();">
-            <h4 class="search-item-title">${m.title}</h4>
-            <p class="search-item-summary">${m.summary}</p>
-            <span class="search-item-date">${m.date} · ${m.category}</span>
-          </div>
+        resultBox.innerHTML = results.map(({ post, snippet }) => `
+          <a class="search-item" href="#/archives/${post.id}">
+            <h4 class="search-item-title">${escapeHtml(post.title)}</h4>
+            <p class="search-item-summary">${snippet || escapeHtml(post.summary || '')}</p>
+            <span class="search-item-date">${post.date} · ${escapeHtml(post.category || '')}</span>
+          </a>
         `).join('');
       }
     });
+
+    // 點選即時結果：跳轉後關閉浮層
+    resultBox.addEventListener('click', (e) => {
+      if (e.target.closest('.search-item')) closeSearch();
+    });
+
+    // 按 Enter：與參考站一致，進入完整的搜尋結果頁
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = searchInput.value.trim();
+      if (!q) return;
+      closeSearch();
+      window.location.hash = `#/search/${encodeURIComponent(q)}`;
+    });
+
+    // 搜尋框一打開就先在背景建索引，使用者輸入時通常已就緒
+    searchToggles.forEach(btn => btn.addEventListener('click', () => this.buildSearchIndex()));
   }
 
   setupBackToTop() {
@@ -1066,18 +1294,51 @@ class SakuraApp {
   }
 
   setupMobileNav() {
-    const openBtn = document.querySelector('.openNav');
+    const openNav = document.querySelector('.openNav');
+    const toggle = openNav && openNav.querySelector('.iconflat');
     const moNav = document.getElementById('mo-nav');
-    if (openBtn && moNav) {
-      openBtn.addEventListener('click', () => {
-        moNav.classList.toggle('open');
-      });
-      document.addEventListener('click', (e) => {
-        if (!moNav.contains(e.target) && !openBtn.contains(e.target)) {
-          moNav.classList.remove('open');
-        }
-      });
-    }
+    const main = document.getElementById('main-container');
+    if (!openNav || !toggle || !moNav || !main) return;
+
+    // 主題 CSS 已定義三者的 .open 狀態：抽屜展開、內容區右移 250px 並加遮罩、「三」變成「×」
+    const targets = [moNav, openNav, main];
+    let savedScrollY = 0;
+    const isOpen = () => moNav.classList.contains('open');
+
+    const open = () => {
+      // 開啟時內容區改為 position: fixed，先記住捲動位置，用 top 負值維持畫面不跳回頂部
+      savedScrollY = window.scrollY;
+      main.style.top = `-${savedScrollY}px`;
+      targets.forEach(el => el.classList.add('open'));
+    };
+    const close = () => {
+      if (!isOpen()) return;
+      targets.forEach(el => el.classList.remove('open'));
+      main.style.top = '';
+      window.scrollTo(0, savedScrollY);
+    };
+
+    // 只有「三」這個按鈕能開關抽屜；「Hi, Bingqing」只是回首頁的連結
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isOpen() ? close() : open();
+    });
+
+    // 抽屜開啟時，點內容區任何地方（遮罩）只負責收回，不觸發底下的連結
+    main.addEventListener('click', (e) => {
+      if (!isOpen() || toggle.contains(e.target)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    }, true);
+
+    // 抽屜內的連結（首頁、時間線、分類、閱讀清單）與搜尋框：點完即收回
+    moNav.addEventListener('click', (e) => {
+      if (e.target.closest('a[href], .m-search-input')) close();
+    });
+
+    // 路由切換（例如瀏覽器返回鍵）時也確保收回
+    window.addEventListener('hashchange', close);
   }
 }
 
