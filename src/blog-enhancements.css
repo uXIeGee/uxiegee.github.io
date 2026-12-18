@@ -2485,3 +2485,108 @@ body:not(.dark) #content:has(.category-page-container),
 body.dark #content:has(.category-page-container) {
   padding-top: 76px !important;
 }
+
+/* =========================================================
+   手機版修正 (≤768px)
+   放在檔案最後，確保覆蓋前面同權重的 !important 規則
+   ========================================================= */
+@media (max-width: 768px) {
+  /* 1. 內文被裁切：版面改成直向 flex 後，align-items:flex-start 會讓
+     article 依內容最寬處決定寬度（實測撐到 436px > 畫面 390px），
+     超出部分被外層 overflow:hidden 裁掉。改成 stretch 讓它吃滿容器寬。 */
+  .post-layout-wrapper {
+    align-items: stretch !important;
+  }
+  .article-body,
+  .academic-toc-sidebar {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* 2. 長網址、長英文字與程式碼不再撐寬版面：文字可斷行，程式碼與表格改為區塊內橫向捲動 */
+  /* body 繼承了 word-break: break-all，英文字會被從中間切斷（如 Coo|kie）；
+     改回 normal，只在真的放不下時才由 overflow-wrap 斷字 */
+  .article-body {
+    word-break: normal !important;
+  }
+  .article-body p,
+  .article-body li,
+  .article-body blockquote,
+  .article-body td {
+    overflow-wrap: anywhere;
+  }
+  .article-body pre {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .article-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* 3. 頂部選單列：品牌字原本高 75px、右側負邊距，會超出畫面；縮成與選單列同高 */
+  .openNav .site-branding {
+    height: 50px !important;
+    line-height: 50px !important;
+    margin: 0 14px 0 0 !important;
+    max-width: calc(100vw - 80px);
+  }
+  .openNav .site-branding .site-title a {
+    font-size: 20px !important;
+  }
+
+  /* 4. 文章頁封面下移，避開覆蓋在頂部 50px 的透明選單列
+     （要帶 #content，前面同一 media query 的 padding 規則有 ID 權重） */
+  #content.post-page-content,
+  .site-content.post-page-content {
+    padding-top: 52px !important;
+  }
+
+  /* 5. 封面 meta 列：縮小字級與間距，作者、日期、分類、熱度盡量排在同一行 */
+  .pattern-center.single-center .entry-census {
+    gap: 4px 6px;
+    font-size: 12.5px;
+  }
+  .pattern-center.single-center .entry-census img {
+    width: 22px;
+    height: 22px;
+  }
+  /* 隱藏 meta 列的小頭像，讓作者、日期、分類、熱度排得進一行 */
+  .pattern-center.single-center .entry-census > span:first-child {
+    display: none;
+  }
+  /* 分隔點原本左右各有 5px 邊距，再加上 gap 會讓間距過寬 */
+  .pattern-center.single-center .entry-census .bull {
+    margin: 0 !important;
+  }
+
+  /* 6. 內文標題字級：桌機尺寸在手機上過大 */
+  .article-body h1 {
+    font-size: 24px !important;
+  }
+  .article-body h2 {
+    font-size: 20px !important;
+  }
+  .article-body h3 {
+    font-size: 18px !important;
+  }
+  .article-body {
+    font-size: 16px !important;
+    line-height: 1.85 !important;
+  }
+
+  /* 7. 目錄放在內文上方時改為精簡卡片，避免佔掉整個首屏 */
+  .academic-toc-sidebar {
+    padding: 10px 12px !important;
+    background: var(--card-bg, rgba(255, 255, 255, 0.85));
+    border-radius: 12px;
+  }
+  .toc-item {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    font-size: 13.5px !important;
+  }
+}
