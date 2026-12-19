@@ -257,10 +257,12 @@ class SakuraApp {
   }
 
   // 讀取某路徑的瀏覽數，回傳純數字字串；從未被計數的路徑 GoatCounter 回 404，視為 0
+  // cache: 'no-store'：GoatCounter 伺服器已快取 4 小時，但回應的 Expires 一律是「請求當下 + 4 小時」，
+  // 瀏覽器若再快取一次，伺服器到期後交回的舊值會在瀏覽器多留 4 小時，數字最多落後 8 小時以上
   getViewCount(path) {
     if (!this._viewCounts.has(path)) {
       const url = `${GOATCOUNTER_BASE}/counter/${encodeURIComponent(path)}.json`;
-      const promise = fetch(url)
+      const promise = fetch(url, { cache: 'no-store' })
         .then(res => {
           if (res.status === 404) return '0';
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
