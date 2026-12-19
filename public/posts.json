@@ -1,5 +1,16 @@
 [
   {
+    "id": "wechat-selkies-hermes",
+    "title": "用 Docker 跑微信：WeChat Selkies 原理与定时群提醒",
+    "date": "2026-12-19",
+    "category": "工具技巧",
+    "heat": 0,
+    "comments": 0,
+    "summary": "拆解 wechat-selkies 如何把官方 Linux 版微信装进容器、用浏览器操作，再用 xdotool 脚本加 Hermes cron 定时发提醒到群，附 Mac 部署步骤、排错与封号风险",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/wechat-selkies-hermes.md"
+  },
+  {
     "id": "zhigeng-url",
     "title": "网址 (URL)：从看懂到识破伪装｜知更实战训练",
     "date": "2026-12-16",
