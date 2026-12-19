@@ -11,8 +11,30 @@
     "file": "/posts/wechat-selkies-hermes.md"
   },
   {
+    "id": "zhigeng-domain",
+    "title": "03域名 (Domain)：从一个名字，查到注册商、备案和服务器｜网络基础知识",
+    "date": "2026-12-16",
+    "category": "网络安全",
+    "heat": 0,
+    "comments": 0,
+    "summary": "7 个知识点、29 个任务：拆主域名、查 WHOIS 和备案、看懂 DNS 记录与证书，也能判断网站有没有用 CDN",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/zhigeng-domain.md"
+  },
+  {
+    "id": "zhigeng-ip",
+    "title": "02IP 地址：看懂号码，知道能追到哪里｜网络基础知识",
+    "date": "2026-12-16",
+    "category": "网络安全",
+    "heat": 0,
+    "comments": 0,
+    "summary": "9 个知识点、42 个任务：分辨内网、任播、机房与宽带 IP，用平台查归属地和 ASN，也知道查到的结果能信多少",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/zhigeng-ip.md"
+  },
+  {
     "id": "zhigeng-url",
-    "title": "网址 (URL)：从看懂到识破伪装｜知更实战训练",
+    "title": "01网址 (URL)：从看懂到识破伪装｜网络基础知识",
     "date": "2026-12-16",
     "category": "网络安全",
     "heat": 0,
