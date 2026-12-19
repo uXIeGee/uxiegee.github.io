@@ -12,6 +12,16 @@ const escapeHtml = (str) => String(str).replace(/[&<>"']/g, c => (
 ));
 const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// 瀏覽計數：GoatCounter（https://www.goatcounter.com）站點代碼；設成空字串 = 不追蹤，熱度改回顯示 posts.json 的 heat
+// 後台 Settings 必須勾選「Allow adding visitor counts on your website」，否則讀取計數會回 403
+const GOATCOUNTER_CODE = 'uxiegee';
+const GOATCOUNTER_BASE = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
+// 固定版本 + SRI：腳本內容被改動時瀏覽器會拒絕執行（雜湊取自官方 countjs-versions 文件）
+const GOATCOUNTER_SCRIPT = 'https://gc.zgo.at/count.v5.js';
+const GOATCOUNTER_SRI = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
+// 計數用的路徑：文章頁記成 /archives/<id>，與 hash 路由一致
+const postViewPath = (id) => `/archives/${id}`;
+
 // Markdown 轉純文字供全文搜尋：保留程式碼與連結文字，去掉語法符號與 HTML 標籤
 const stripMarkdown = (md) => md
   .replace(/^---[\s\S]*?---\s*/, '')           // front matter
@@ -177,6 +187,8 @@ class SakuraApp {
     // 每次載入頁面產生新種子：隨機圖網址每次重新整理都不同，瀏覽器不會沿用快取的同一張圖
     this.imgSeed = Date.now();
     this._searchIndexPromise = null; // 全文索引只建一次，之後重複使用
+    this._viewCounts = new Map();     // 路徑 → Promise<string>，同一次載入只向 GoatCounter 查一次
+    this._lastTrackedPath = null;     // hashchange 與 popstate 會各觸發一次 handleRoute，用來去重
     this.timelineGraph = null;
     this.heroBgs = [
       'https://imgapi.xl0408.top/index.php?home=home&type=url&itype=image',
@@ -193,6 +205,7 @@ class SakuraApp {
     this.setupLanguageSwitch();
     this.applyLanguage(this.currentLang, false);
     this.setupHeroBackground();
+    this.setupAnalytics();
     this.setupRouter();
     this.setupHeaderScroll();
     this.setupSearch();
@@ -209,6 +222,69 @@ class SakuraApp {
       console.error('Failed to load posts.json', e);
       this.posts = [];
     }
+  }
+
+  // 載入 GoatCounter count.js。hash 路由換頁不會重新載入頁面，所以關掉自動計數（no_onload），
+  // 改由 handleRoute() 每次換頁呼叫 trackPageview()。count.js 自己會略過 localhost 與自動化瀏覽器
+  setupAnalytics() {
+    if (!GOATCOUNTER_CODE) return;
+    window.goatcounter = { no_onload: true };
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = GOATCOUNTER_SCRIPT;
+    script.integrity = GOATCOUNTER_SRI;
+    script.crossOrigin = 'anonymous';
+    script.dataset.goatcounter = `${GOATCOUNTER_BASE}/count`;
+    // 腳本載入前就已經換過頁（首次進站一定如此）：載入完成後補送目前頁面
+    script.addEventListener('load', () => {
+      if (this._lastTrackedPath) this.sendPageview(this._lastTrackedPath);
+    });
+    document.head.appendChild(script);
+  }
+
+  trackPageview(path) {
+    if (!GOATCOUNTER_CODE || path === this._lastTrackedPath) return;
+    this._lastTrackedPath = path;
+    this.sendPageview(path);
+  }
+
+  sendPageview(path) {
+    // count.js 尚未載入（或被廣告阻擋器擋掉）時不送；載入完成會由 setupAnalytics 補送
+    if (typeof window.goatcounter?.count !== 'function') return;
+    // 網站不會隨換頁更新 document.title，文章頁改送文章標題，後台才分得出是哪篇
+    const post = this.posts.find(p => postViewPath(p.id) === path);
+    window.goatcounter.count({ path, title: post ? post.title : document.title });
+  }
+
+  // 讀取某路徑的瀏覽數，回傳純數字字串；從未被計數的路徑 GoatCounter 回 404，視為 0
+  getViewCount(path) {
+    if (!this._viewCounts.has(path)) {
+      const url = `${GOATCOUNTER_BASE}/counter/${encodeURIComponent(path)}.json`;
+      const promise = fetch(url)
+        .then(res => {
+          if (res.status === 404) return '0';
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          // count 帶千分位（逗號或窄空格，看後台設定），統一成純數字
+          return res.json().then(data => String(data.count ?? '0').replace(/\D/g, '') || '0');
+        })
+        .catch(() => '–'); // 網路錯誤或被阻擋：顯示破折號，不顯示假數字
+      this._viewCounts.set(path, promise);
+    }
+    return this._viewCounts.get(path);
+  }
+
+  // 熱度欄位的初始內容：啟用計數時先顯示破折號，等 fillViewCounts() 填入真實數字
+  viewCountPlaceholder(post) {
+    return GOATCOUNTER_CODE
+      ? `<span data-view-path="${escapeHtml(postViewPath(post.id))}">–</span>`
+      : `<span>${post.heat}</span>`;
+  }
+
+  fillViewCounts(root) {
+    if (!GOATCOUNTER_CODE || !root) return;
+    root.querySelectorAll('[data-view-path]').forEach(el => {
+      this.getViewCount(el.dataset.viewPath).then(count => { el.textContent = count; });
+    });
   }
 
   setupTheme() {
@@ -554,6 +630,15 @@ class SakuraApp {
     }
 
     this.updateNavIndicator(route);
+
+    // 搜尋頁統一記成 /search，不把訪客的搜尋關鍵字送到第三方
+    let viewPath = route || '/';
+    if (viewPath.startsWith('/archives/')) {
+      viewPath = postViewPath(viewPath.replace('/archives/', '').split('?')[0].split('#')[0]);
+    } else if (viewPath.startsWith('/search/')) {
+      viewPath = '/search';
+    }
+    this.trackPageview(viewPath);
   }
 
   updateNavIndicator(route) {
@@ -598,7 +683,7 @@ class SakuraApp {
                 <h3>${post.title}</h3>
               </a>
               <div class="post-meta">
-                <span><i class="iconfont icon-attention"></i><span>${post.heat}</span></span>
+                <span><i class="iconfont icon-attention"></i>${this.viewCountPlaceholder(post)}</span>
                 <span class="comments-number"><i class="iconfont icon-mark"></i><span>${post.comments}</span></span>
                 <span><i class="iconfont icon-file"></i><a href="#/categories">${post.category || dict.uncategorized}</a></span>
               </div>
@@ -656,6 +741,7 @@ class SakuraApp {
         </div>
       </div>
     `;
+    this.fillViewCounts(container);
   }
 
   // 隨機圖：同一服務依 postid 回傳隨機圖片；不同 slot 讓同頁多張圖各自不同，種子讓每次重新整理都換圖
@@ -801,6 +887,7 @@ class SakuraApp {
     if (heroHeader) heroHeader.style.display = 'none';
 
     const post = this.posts.find(p => p.id === postId) || {
+      id: postId,
       title: dict.loadingDoc,
       date: '',
       category: '',
@@ -823,7 +910,7 @@ class SakuraApp {
             <span><a href="#/">Bingqing</a></span>
             <span class="bull">·</span><span>${post.date}</span>
             <span class="bull">·</span><span>${post.category || dict.uncategorized}</span>
-            <span class="bull">·</span><span>${dict.heat} ${post.heat}</span>
+            <span class="bull">·</span><span>${dict.heat} ${this.viewCountPlaceholder(post)}</span>
           </p>
         </header>
       </div>
@@ -843,6 +930,7 @@ class SakuraApp {
         </main>
       </div>
     `;
+    this.fillViewCounts(container);
 
     try {
       const res = await fetch(post.file);
