@@ -955,10 +955,10 @@ class SakuraApp {
         } else {
           if (tocSidebar) tocSidebar.style.display = 'block';
           const minLevel = Math.min(...toc.map(item => item.level));
-          tocContainer.innerHTML = toc.map(item => {
-            const relLevel = Math.max(1, item.level - minLevel + 1);
-            return `<a href="#${item.id}" class="toc-item toc-level-${relLevel}" data-target-id="${item.id}">${item.text}</a>`;
-          }).join('');
+          tocContainer.innerHTML = this.buildTocHtml(toc.map(item => ({
+            ...item,
+            relLevel: Math.max(1, item.level - minLevel + 1),
+          })));
 
           // 绑定点击平滑滚动并避开粘性吸顶导航栏
           const links = tocContainer.querySelectorAll('.toc-item');
@@ -967,9 +967,13 @@ class SakuraApp {
               e.preventDefault();
               const target = document.getElementById(link.dataset.targetId);
               if (target) {
-                // 1. 立即给当前点击项添加 is-active-link，使橙色条立刻准确定位到被点击项
-                links.forEach(l => l.classList.remove('is-active-link'));
-                link.classList.add('is-active-link');
+                // 1. 立即激活被点击项（橙色条定位 + 展开所在章节）
+                if (this._setTocActive) {
+                  this._setTocActive(link.dataset.targetId);
+                } else {
+                  links.forEach(l => l.classList.remove('is-active-link'));
+                  link.classList.add('is-active-link');
+                }
 
                 // 2. 锁定 ScrollSpy，避免在平滑滚动过程中被中间路过的标题误判覆盖
                 this._isClickScrolling = true;
@@ -1004,14 +1008,81 @@ class SakuraApp {
     }
   }
 
+  /**
+   * 把扁平的目录项组成嵌套结构：每个标题的下级标题包进 .toc-sublist，
+   * 供滚动时折叠/展开（仿 tocbot collapseDepth: 0）。缩进仍由 toc-level-N 控制。
+   */
+  buildTocHtml(items) {
+    let html = '';
+    const openLevels = [];
+    items.forEach((item, i) => {
+      while (openLevels.length && item.relLevel <= openLevels[openLevels.length - 1]) {
+        html += '</div></div>';
+        openLevels.pop();
+      }
+      html += `<a href="#${item.id}" class="toc-item toc-level-${item.relLevel}" data-target-id="${item.id}">${item.text}</a>`;
+      const next = items[i + 1];
+      if (next && next.relLevel > item.relLevel) {
+        html += '<div class="toc-sublist is-collapsed"><div class="toc-sublist-inner">';
+        openLevels.push(item.relLevel);
+      }
+    });
+    html += '</div></div>'.repeat(openLevels.length);
+    return html;
+  }
+
   initTocScrollSpy(container) {
     const headings = Array.from(container.querySelectorAll('.post-heading'));
     const tocItems = Array.from(container.querySelectorAll('.toc-item'));
+    this._setTocActive = null;
     if (!headings.length || !tocItems.length) return;
 
     if (this._tocScrollHandler) {
       window.removeEventListener('scroll', this._tocScrollHandler);
     }
+    if (this._tocRevealTimer) clearTimeout(this._tocRevealTimer);
+
+    const tocList = container.querySelector('#toc-list');
+    const tocSidebar = container.querySelector('.academic-toc-sidebar');
+    const sublists = Array.from(container.querySelectorAll('.toc-sublist'));
+    let currentId = null;
+
+    // 目录本身可滚动时（标题多于一屏），让当前项保持在目录可视范围内
+    const revealActive = () => {
+      const link = tocItems.find(item => item.dataset.targetId === currentId);
+      if (!link || !tocSidebar) return;
+      if (tocSidebar.scrollHeight <= tocSidebar.clientHeight + 1) return;
+      if (getComputedStyle(tocSidebar).position === 'static') return; // 窄屏目录在正文上方，不处理
+      const boxRect = tocSidebar.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      const margin = 40;
+      if (linkRect.top < boxRect.top + margin || linkRect.bottom > boxRect.bottom - margin) {
+        const top = tocSidebar.scrollTop + (linkRect.top - boxRect.top) - tocSidebar.clientHeight / 3;
+        tocSidebar.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    };
+
+    // 激活指定标题：高亮该项，只展开其所在分支（祖先 + 自身下级），其余子目录折叠
+    this._setTocActive = (activeId) => {
+      if (activeId === currentId) return;
+      currentId = activeId;
+      const activeLink = tocItems.find(item => item.dataset.targetId === activeId);
+      tocItems.forEach(item => item.classList.toggle('is-active-link', item === activeLink));
+
+      const keepOpen = new Set();
+      if (activeLink) {
+        for (let el = activeLink.parentElement; el && el !== tocList; el = el.parentElement) {
+          if (el.classList.contains('toc-sublist')) keepOpen.add(el);
+        }
+        const own = activeLink.nextElementSibling;
+        if (own && own.classList.contains('toc-sublist')) keepOpen.add(own);
+      }
+      sublists.forEach(list => list.classList.toggle('is-collapsed', !keepOpen.has(list)));
+
+      // 等折叠/展开动画（0.3s）结束、目录高度稳定后再校正目录滚动位置
+      if (this._tocRevealTimer) clearTimeout(this._tocRevealTimer);
+      this._tocRevealTimer = setTimeout(revealActive, 320);
+    };
 
     this._tocScrollHandler = () => {
       // 用户正在点击跳转时，不被 scroll 事件覆盖，确保橙色指示条稳定停留在点击项
@@ -1036,18 +1107,16 @@ class SakuraApp {
         activeId = headings[0].id;
       }
 
-      tocItems.forEach(item => {
-        if (item.dataset.targetId === activeId) {
-          item.classList.add('is-active-link');
-        } else {
-          item.classList.remove('is-active-link');
-        }
-      });
+      this._setTocActive(activeId);
     };
 
     window.addEventListener('scroll', this._tocScrollHandler, { passive: true });
-    // 初始化时执行一次定位
+    // 初始化时执行一次定位；首次定位不播放折叠动画，避免载入时目录闪动
+    if (tocList) tocList.classList.add('toc-instant');
     this._tocScrollHandler();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (tocList) tocList.classList.remove('toc-instant');
+    }));
   }
 
   initBannerParallax() {
