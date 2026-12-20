@@ -1,5 +1,27 @@
 [
   {
+    "id": "zhigeng-ip-analysis",
+    "title": "01IP 地址研判：拿到一个 IP，怎么往下查｜网络侦查实战",
+    "date": "2026-12-20",
+    "category": "网络安全",
+    "heat": 0,
+    "comments": 0,
+    "summary": "5 个知识点：用 WHOIS、归属地、精准定位、IP 反查域名查一个 IP 属于谁、大约在哪里、绑过哪些域名，遇到泛播 IP 知道怎么换方法",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/zhigeng-ip-analysis.md"
+  },
+  {
+    "id": "zhigeng-device",
+    "title": "08设备：网络怎么接、手机有哪些编号｜网络基础知识",
+    "date": "2026-12-20",
+    "category": "网络安全",
+    "heat": 0,
+    "comments": 0,
+    "summary": "15 个知识点：分清路由器和交换机，看懂话单，说出 MAC、BSSID、IMEI、IMSI、ICCID、OAID 各代表什么、能查到什么",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/zhigeng-device.md"
+  },
+  {
     "id": "wechat-selkies-hermes",
     "title": "用 Docker 跑微信：WeChat Selkies 原理与定时群提醒",
     "date": "2026-12-19",
@@ -9,6 +31,50 @@
     "summary": "拆解 wechat-selkies 如何把官方 Linux 版微信装进容器、用浏览器操作，再用 xdotool 脚本加 Hermes cron 定时发提醒到群，附 Mac 部署步骤、排错与封号风险",
     "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
     "file": "/posts/wechat-selkies-hermes.md"
+  },
+  {
+    "id": "zhigeng-app",
+    "title": "07APP：怎么做出来、怎么装进手机、怎么查｜网络基础知识",
+    "date": "2026-12-18",
+    "category": "网络安全",
+    "heat": 0,
+    "comments": 0,
+    "summary": "8 个知识点：分辨原生、跨平台和套壳 APP，说出违规 APP 的分发方式，从安装包和描述文件里找出网址，认识 SDK、加固与备案",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/zhigeng-app.md"
+  },
+  {
+    "id": "zhigeng-website-deploy",
+    "title": "06网站部署：做好的网站，怎么放到互联网上｜网络基础知识",
+    "date": "2026-12-18",
+    "category": "网络安全",
+    "heat": 0,
+    "comments": 0,
+    "summary": "7 个知识点：从 Web 服务器、Docker、反向代理、CDN、防火墙到数据库，看懂请求要经过哪几关，并在自己电脑上用一个端口跑三个网站",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/zhigeng-website-deploy.md"
+  },
+  {
+    "id": "zhigeng-website-build",
+    "title": "05网站搭建：网页怎么做出来，前端和后端怎么合作｜网络基础知识",
+    "date": "2026-12-17",
+    "category": "网络安全",
+    "heat": 0,
+    "comments": 0,
+    "summary": "4 个知识点：用 HTML、CSS、JavaScript 做出网页，看懂 React 和 Vue，并在自己电脑上跑一个登录接口",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/zhigeng-website-build.md"
+  },
+  {
+    "id": "zhigeng-server",
+    "title": "04服务器：网站背后的电脑，怎么分类、怎么连接、怎么查数据｜网络基础知识",
+    "date": "2026-12-17",
+    "category": "网络安全",
+    "heat": 0,
+    "comments": 0,
+    "summary": "5 个知识点：分辨实体机、虚拟机和云服务器，看懂 SSH 连接，用 SQL 查数据，认识 API、代理、负载均衡和对象存储",
+    "cover": "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image",
+    "file": "/posts/zhigeng-server.md"
   },
   {
     "id": "zhigeng-domain",
