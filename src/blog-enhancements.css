@@ -573,6 +573,52 @@ body:not(.dark) .toc-item.is-active-link {
   border-radius: 0 !important;
 }
 
+/* 目录动态折叠（仿参考站 tocbot collapseDepth: 0）：
+   只展开当前阅读章节的子目录，其余收起；0.3s 展开/收起动画。
+   仅加动画，不改颜色、字体、间距 */
+.toc-sublist {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.3s ease-in-out, opacity 0.3s ease-in-out, visibility 0s linear 0s;
+}
+
+.toc-sublist.is-collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease-in-out, opacity 0.3s ease-in-out, visibility 0s linear 0.3s;
+}
+
+.toc-sublist-inner {
+  min-height: 0;
+  overflow: hidden;
+  /* 往左扩 2px，避免裁掉覆盖在左侧基准线上的橙色指示条 */
+  margin-left: -2px;
+  padding-left: 2px;
+}
+
+.toc-instant .toc-sublist {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-sublist {
+    transition: none !important;
+  }
+}
+
+/* 窄屏目录位于正文上方，折叠会让正文跳动，保持全部展开 */
+@media (max-width: 768px) {
+  .toc-sublist,
+  .toc-sublist.is-collapsed {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
 /* 中等屏幕与笔记本 (769px ~ 1100px) 保持双列常驻 */
 @media (max-width: 1100px) and (min-width: 769px) {
   .post-layout-wrapper {
