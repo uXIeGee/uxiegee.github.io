@@ -9,11 +9,7 @@ summary: "7 个知识点、29 个任务：拆主域名、查 WHOIS 和备案、�
 cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 ---
 
-> 7 个知识点｜29 个任务全部完成｜难度 ➜ 入门｜学完能拆域名、查 WHOIS 和备案、看懂 DNS 记录，也能判断网站有没有用 CDN
-
-**怎么对照课程**：第 1 到 7 节就是课程的 7 个知识点，顺序相同。小标题 `3.2` ＝第 3 个知识点的第 2 个任务，括号里是课程原本的名称。
-
-**标记说明**：✅ 我动手验证过，或平台判定答对｜📖 只读过课程或文档，未另外实测｜⚠️ 课程说法需要更正｜没有标记＝一般说明，未逐条验证
+> 7 个知识点｜学完能拆域名、查 WHOIS 和备案、看懂 DNS 记录，也能判断网站有没有用 CDN
 
 ## 0. 开始前，先认识 6 个词
 把域名想成手机里的联系人姓名：
@@ -27,17 +23,15 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 | **解析** | 用域名查出 IP 的动作 | 翻通讯录找号码 |
 | **缓存** | 把刚查过的答案暂存起来，下次不用重查 | 刚拨过，还记得号码 |
 
-**点图可以放大**。第一次看不用全懂，读完全文再回来看一次。
-
 ![域名追查流程白板图](/assets/images/posts/zhigeng-domain/whiteboard-domain-trace.png)
 
 > **⚠️ 查可疑域名时**
 > 只把域名贴进查询工具，<mark>不要打开网站</mark>。这篇截图里的可疑域名都已打码。
 
----
 ## 1. 什么是域名（4 个任务）
 
 ### 1.1 定义
+
 **域名** (Domain Name)＝给人看的网络地址，用来代替一串数字的 IP。网络上的设备其实靠 IP 找到对方，但数字不好记，所以才需要域名。
 
 ### 1.2 域名的注册和管理
@@ -52,23 +46,24 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 | `www` | **子域名** (Subdomain) | 域名主人自己设置。`www` 通常指向主网站，`mail.` 这类用来区分服务 |
 
 ### 1.3 考题：主域名
-**题目**：民警拿到一个诈骗网址，格式像 `http://shop.fake-fund.example/ans:3a8b…`，它的主域名是哪个？（原题是真实网址，这里换成示例）
+**题目**：拿到一个不法网址，格式像 `http://shop.fake-fund.example/ans:3a8b…`，它的主域名是哪个？（原题是真实网址，这里换成示例）
 
 **主域名**＝实际注册的那个域名，也就是“二级域名＋顶级域名”。
 
 | 选项 | 判断 | 原因 |
 |---|---|---|
-| <mark>A `fake-fund.example`</mark> | ✓ 答案 ✅ | 从右往左取两段 |
+| <mark>A `fake-fund.example`</mark> | ✓ | 从右往左取两段 |
 | B `shop.fake-fund.example` | ✗ | 多了子域名 `shop` |
 | C `http://shop.fake-fund.example` | ✗ | 多了协议和子域名 |
 | D `https://shop.fake-fund.example` | ✗ | 同上，协议也不对 |
 
-**步骤**
-1. 去掉 `http://` 或 `https://`
-2. 从左边找到第一个 `/`，它和后面的全部去掉
-3. 剩下的从右往左读，取最后两段
-
-**例外**：`.com.cn`、`.co.uk` 这类后缀本身就有两段，<mark>要取三段</mark>。例如 `www.example.com.cn` 的主域名是 `example.com.cn`。
+> **ℹ️步骤**
+>
+> 1. 去掉 `http://` 或 `https://`
+> 2. 从左边找到第一个 `/`，它和后面的全部去掉
+> 3. 剩下的从右往左读，取最后两段
+>
+> **例外**：`.com.cn`、`.co.uk` 这类后缀本身就有两段，<mark>要取三段</mark>。例如 `www.example.com.cn` 的主域名是 `example.com.cn`。
 
 ### 1.4 作用
 
@@ -76,16 +71,17 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 |---|---|
 | 标识和导航 | 好记，不用背 IP |
 | 品牌建设 | 域名是企业形象的一部分 |
-| **搜索引擎优化** (SEO) | 让网站更容易在搜索结果里被看到，课程说好的域名能提高排名 📖 |
+| **搜索引擎优化** (SEO) | 让网站更容易在搜索结果里被看到，课程说好的域名能提高排名 |
 
----
 ## 2. 域名注册信息 WHOIS（4 个任务）
 
 ### 2.1 定义
-- **域名注册信息**＝注册域名时填写的资料，用来标识和联系域名的拥有者
-- **WHOIS**（读作 who is，“这是谁”）＝查询这份资料的服务
 
-⚠️ 课程说这些资料存在“全球 DNS 数据库”里。更准确的说法：
+- **域名注册信息**＝注册域名时填写的资料，用来标识和联系域名的拥有者
+- **WHOIS**＝查询这份资料的服务
+
+与其说这些资料存在“全球 DNS 数据库”里。更准确的说法：
+
 - DNS 存的是解析记录（IP、邮件服务器等，见 6.3），<mark>不存注册人资料</mark>
 - 注册资料存在**注册局**和**注册商**的数据库里（分工见 3.1）
 
@@ -105,13 +101,11 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 ### 2.3 隐私保护
 - **WHOIS 隐私保护**＝不公开注册人的个人资料，做法是换成注册商或代理机构的资料，或直接隐去
 - 目的是避免垃圾邮件、骚扰和网络攻击，<mark>正常网站也常用，不能只因为隐藏就认定可疑</mark>
-- 实际查 `baidu.com`，注册人姓名显示 `REDACTED REGISTRANT`（已隐去）✅
+- 实际查 `baidu.com`，注册人姓名显示 `REDACTED REGISTRANT`（已隐去）
 - 隐藏的只是公开页面，执法机关可以依程序向注册商调取
 
 ### 2.4 实战：从 RAW 数据提取信息（题目“提取信息”）
-> **题目在哪里**：知更实战训练 ➜ 知识树 ➜ 网络基础知识 ➜ 网站 ➜ 域名 ➜ 域名注册信息(WHOIS) ➜ 第 4 个任务
-
-**题目**：从下面的 RAW 数据（没有整理过的原始文字）里，找出域名注册机构。
+> **题目**：从下面的 RAW 数据（没有整理过的原始文字）里，找出域名注册机构。
 
 | 字段 | 题目给的内容 |
 |---|---|
@@ -123,20 +117,22 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 
 **步骤**：找带“注册商”或 `Registrar` 的那一行 ➜ 整段复制公司名称，连 `.`、`,` 和括号都要保留 ➜ 贴进答案框提交
 
-**答案** ✅：`Alibaba Cloud Computing (Beijing) Co., Ltd.`，就是阿里云
+**答案** ：`Alibaba Cloud Computing (Beijing) Co., Ltd.`，就是阿里云
 
-⚠️ 题目资料有两个不自然的地方，实际办案看到要再查一次：
-- “更新日期”比“创建日期”还早，可能是两栏写反
-- “注册商 WHOIS 服务器”正常会是一个网址，这里放的却是公司名称
+- 题目资料有两个不自然的地方，实际办案看到要再查一次：
+
+  - “更新日期”比“创建日期”还早，可能是两栏写反
+
+  - “注册商 WHOIS 服务器”正常会是一个网址，这里放的却是公司名称
 
 ### 动手做：用终端查 WHOIS
-1. 同时按 `⌘ Command`＋空白键 ➜ 输入 `终端` ➜ 按 Enter
-2. 粘贴这行，按 Enter：
+
+1.  `终端`粘贴这行，按 Enter：
    ```bash
    whois baidu.com | grep -iE "Registrar:|Creation Date|Expiry Date|Name Server"
    ```
    - 意思是“查 baidu.com 的注册资料，只显示这几项”
-3. 对照结果 ✅。同一项会出现两次，因为先问注册局、再问注册商；多出来的 `Name Server Status` 等行可以忽略
+2. 对照结果：同一项会出现两次，因为先问注册局、再问注册商；多出来的 `Name Server Status` 等行可以忽略
 
 | 看到的文字 | 意思 | 这次的结果 |
 |---|---|---|
@@ -145,10 +141,10 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 | `Expiry Date` | 到期日期 | 2028-10-11 |
 | `Name Server` | 域名服务器 | `NS1.BAIDU.COM` 等 |
 
----
 ## 3. 域名注册商（5 个任务）
 
 ### 3.1 定义
+
 **域名注册商** (Registrar)＝经过授权、可以帮客户注册域名的公司，提供注册、续期、转移、隐私保护等服务。
 
 ⚠️ 课程把 ICANN 说成“域名注册机构”。实际上 ICANN 不直接卖域名，分工是这样的（[Cloudflare 说明](https://www.cloudflare.com/learning/dns/glossary/what-is-a-domain-name-registrar/)）：
@@ -180,102 +176,6 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 
 万网已经并入阿里云，DNSPod 属于腾讯云，查到旧名称时要知道去找谁。
 
-### 3.4 实战：查注册商（题目“域名注册商”）
-> **题目在哪里**：知更实战训练 ➜ 知识树 ➜ 网络基础知识 ➜ 网站 ➜ 域名 ➜ 域名注册商 ➜ 第 4 个任务
-
-**题目**：2024 年 3 月的刷单案里有一个诈骗网址，问它的域名注册商是哪一家。
-
-**答案** ✅：`Dynadot Inc`
-
-> **❌ 这题我答错了 4 次**
-> 最后一次是用排除法答对的，<mark>不是推理出来的</mark>。哪里想错，写在步骤 5 下面。
-
-**步骤 1：看解题提示** ➜ 写着用“大狗涉诈网站打击平台”。这是旧名称，现在叫“大狗涉网线索分析平台”，打开方法看 [《IP 地址》篇的 7.3 节](#/archives/zhigeng-ip)
-
-**步骤 2：查 WHOIS**
-
-![填入注册域名](/assets/images/posts/zhigeng-domain/registrar-whois-input.png)
-
-- ① 左侧点“WHOIS”
-- ② 填主域名，不要带 `http://` 和子域名
-- ③ 点“开始查询”，会扣 1 次“网站研判额度”（共 30 次）
-
-**步骤 3：看实时结果**
-
-![看实时结果](/assets/images/posts/zhigeng-domain/registrar-live-result.png)
-
-- ① “网站域名未注册”➜ <mark>这个域名目前没有人注册</mark>，实时查询看不到当年的资料
-- ② 下面的小关系图保存着历史记录，点“域名注册商”➜ 打开新标签页
-
-**步骤 4：展开注册商清单**
-
-![展开注册商清单](/assets/images/posts/zhigeng-domain/registrar-list.png)
-
-- 在新标签页再点一次“域名注册商”，跳出清单
-- ① 有 4 条注册商记录
-- ② <mark>别被这两栏时间骗了</mark>。这是平台第一次和最后一次看到**这家注册商**的时间，不能当成这个域名换注册商的时间
-- ③ 逐一点“加入”，把 4 家加进关系图，再按右上角 `×` 关掉清单
-
-**步骤 5：看连线上的日期**
-
-![看连线上的日期](/assets/images/posts/zhigeng-domain/registrar-edge-dates.png)
-
-- 连线上也有日期，但平台没有说明是什么时间
-- 三家都是 2016-07-15，而平台第一次记录这个域名是 2021-07-10 ➜ 它<mark>不是平台看到的时间，可能是域名的注册日期</mark>（推测）
-
-| 图上编号 | 注册商 | 连线日期 | 平台判定 |
-|---|---|---|---|
-| ① | Network Solutions, LLC | 2016-07-15 | ✗ |
-| ② | DYNADOT LLC | 2016-07-15 | ✗ |
-| ③ | <mark>Dynadot Inc</mark> | 2016-07-15 | ✓ ✅ |
-| ④ | GoDaddy.com, LLC | 2023-07-17 | ✗，只写 `GoDaddy` 也不对 |
-
-**我错在哪里**
-- 看到 ④ 的日期最接近案发时间，就认定是它 ➜ <mark>日期的含义没弄清楚，不能拿来下结论</mark>
-- ② 和 ③ 名称很像，平台却只接受 ③ ➜ 公司名称要整段照抄，`LLC` 和 `Inc` 不能混用
-- 这题只给了域名，从图上分不出是哪一家。实际办案要找第二个线索对照，3.5 就是好例子
-
-**学到什么**
-- 域名失效后，实时 WHOIS 查不到，要靠历史记录
-- 同一个域名可能先后在不同注册商，<mark>一定要对照案发时间</mark>
-- 看到日期，先弄清楚“这是什么时间”
-- 平台资料会变，查到重要线索要马上截图，并记下查询时间
-- 额度有限：WHOIS 和备案用“网站研判额度”（30 次），关系图用“搜索额度”（60 次），<mark>先想好再点</mark>
-
-### 3.5 实战：用注册邮箱找注册商（题目“域名注册商”）
-> **题目在哪里**：知更实战训练 ➜ 知识树 ➜ 网络基础知识 ➜ 网站 ➜ 域名 ➜ 域名注册商 ➜ 第 5 个任务（先答对第 4 个才会解锁）
-
-**题目**：2021 年 9 月的杀猪盘诈骗案，已知网站的注册域名和<mark>注册邮箱</mark>，问域名注册商是哪一家。
-
-**步骤 1：查 WHOIS** ➜ 操作和 3.4 的步骤 2 相同
-
-**步骤 2：先核对是不是同一批资料**
-
-![现在的注册资料](/assets/images/posts/zhigeng-domain/email-current-whois.png)
-
-- ① 现在的注册商是 Web Commerce Communications Limited
-- ② 现在的注册邮箱和题目给的不同
-- ③ 创建时间是 2022-12-03，比案发的 2021 年 9 月还晚
-- ➜ <mark>域名已经换过主人，直接填 ① 会答错</mark>
-
-**步骤 3：在关系图上用邮箱对照**
-
-![用邮箱对日期](/assets/images/posts/zhigeng-domain/email-match-date.png)
-
-- 点下方的小关系图 ➜ 在新标签页再点一次图上的节点，图会放大
-- ① 先找到题目给的注册邮箱
-- ② 看它连线上的日期：2022-03-15
-- ③ 再找“域名注册商”里日期相同的那条，也是 2022-03-15
-- ④ 就是这家注册商。名称太长会被截短，点左下角“节点列表”，往下找全名
-
-**步骤 4：回题目页填答** ➜ 输入 <mark>`成都西维数码科技有限公司`</mark> ➜ 按“提交答案”➜ 出现“答题正确”✅
-
-- 这家公司就是 3.3 提到的**西部数码**
-- 为什么日期相同就能配对：这里不是拿日期判断案发时间，而是看邮箱和注册商<mark>属于同一批注册资料</mark>。这是我的推论，平台判定答对
-
-**学到什么**：域名换过主人时，用“邮箱、姓名、电话”这类第二线索，才能找回案发当时的那一批资料。
-
----
 ## 4. 域名备案信息（3 个任务）
 
 ### 4.1 定义
@@ -297,29 +197,9 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 | 4. 管局审核 | 当地通信管理局 | 不符合就退回，修改后重新提交 |
 | 5. 备案完成 | 通信管理局 | 生成备案号和备案密码，用邮件发给主办者；主办者要把备案号放在网站规定的位置 |
 
-新闻、出版、教育、医疗保健、药品和医疗器械等网站，还要先取得主管部门同意的文件。
+新闻、出版、教育、医疗保健、药品和医疗器械等网站，还要先取得主管部门同意的文件。课程说备案号和备案密码都要放上网站。《管理办法》第十三条要求的是：在主页底部中央标明备案编号，并链接到工信部备案系统。<mark>备案密码不要公开</mark>。
 
-⚠️ 课程说备案号和备案密码都要放上网站。《管理办法》第十三条要求的是：在主页底部中央标明备案编号，并链接到工信部备案系统。<mark>备案密码不要公开</mark>。
-
-### 4.3 实战：查备案号（题目“备案号”）
-> **题目在哪里**：知更实战训练 ➜ 知识树 ➜ 网络基础知识 ➜ 网站 ➜ 域名 ➜ 域名备案信息 ➜ 第 3 个任务
-
-**题目**：查出购物网站 `https://www.smzdm.com/` 的备案号。题目注明它不是诈骗网站，所以这里没有打码。
-
-**步骤 1：看解题提示** ➜ 写着用“域名备案信息查询”。大狗平台左侧的“备案”就是这个功能，不用另外安装
-
-**步骤 2：查备案**
-
-![查询备案](/assets/images/posts/zhigeng-domain/icp-query.png)
-
-- ① 左侧点“备案”
-- ② 填主域名 `smzdm.com`，不要带 `https://www.`
-- ③ 点“开始查询”，会扣 1 次额度
-- ④ 备案号｜⑤ 单位名称，也就是谁在经营｜⑥ 审核通过时间
-
-**步骤 3：回题目页填答** ➜ 输入 <mark>`京ICP备12048526号`</mark> ➜ 按“提交答案”➜ 出现“答题正确”✅（开头的“京”和最后的“号”都要填）
-
-**怎么读备案号**
+### 4.3 怎么读备案号
 
 | 部分 | 意思 |
 |---|---|
@@ -330,7 +210,6 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 
 <mark>同一个主体编号，可以找出同一家单位的其他网站。</mark>
 
----
 ## 5. 域名证书（3 个任务）
 
 ### 5.1 域名证书
@@ -354,7 +233,7 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 |---|---|---|
 | A DV 证书 | ✗ | 只验证域名控制权，最宽松 |
 | B OV 证书 | ✗ | 多验证组织信息，仍不是最严格 |
-| <mark>C EV 证书</mark> | ✓ 答案 ✅ | 域名、组织信息，再加严格身份核验 |
+| <mark>C EV 证书</mark> | ✓ | 域名、组织信息，再加严格身份核验 |
 | D HTTP 证书 | ✗ | 没有这种证书 |
 
 ### 5.3 考题：用户信任
@@ -365,9 +244,9 @@ cover: "https://imgapi.xl0408.top/index.php?postid=45&type=url&itype=image"
 | A 加密数据，防止窃听 | ✗ | 说法正确，但这是加密功能，不是“知道对方是谁” |
 | B 动态分配域名 | ✗ | 证书不分配域名 |
 | C 加快加载速度 | ✗ | 和速度无关 |
-| <mark>D 验证网站所有者的真实性</mark> | ✓ 答案 ✅ | 对应“身份验证”功能 |
+| <mark>D 验证网站所有者的真实性</mark> | ✓ | 对应“身份验证”功能 |
 
-⚠️ 这个答案只适用于 OV 和 EV。DV 证书<mark>只证明申请者控制这个域名，不证明他是谁</mark>，诈骗网站也能申请到（[Malwarebytes 说明](https://www.malwarebytes.com/blog/news/2018/05/https-why-the-green-padlock-is-not-enough)）。所以看到小锁头，仍要检查域名对不对。
+​	 这个答案只适用于 OV 和 EV。DV 证书<mark>只证明申请者控制这个域名，不证明他是谁</mark>，诈骗网站也能申请到（[Malwarebytes 说明](https://www.malwarebytes.com/blog/news/2018/05/https-why-the-green-padlock-is-not-enough)）。所以看到小锁头，仍要检查域名对不对。
 
 > **ℹ️ 找不到小锁头？**
 > Chrome 从 117 版起，把小锁头换成了“调整”图标（[Chromium 公告](https://blog.chromium.org/2023/05/an-update-on-lock-icon.html)）。点开地址栏，看网址是不是 `https` 开头就行。
@@ -379,7 +258,7 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
 ```
 - 意思是“连到百度，把证书的持有者、颁发者和有效期显示出来”
 
-| 看到的文字 | 意思 | 百度 ✅ | `example.com` ✅ |
+| 看到的文字 | 意思 | 百度 | `example.com` |
 |---|---|---|---|
 | `subject` | 发给谁 | 有公司名称 `O=Beijing Baidu Netcom…` | 只有域名 |
 | `issuer` | 谁颁发 | GlobalSign，名称里写着 `OV` | Cloudflare TLS Issuing… |
@@ -391,10 +270,9 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
 ```bash
 echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/dev/null | openssl x509 -noout -text | grep DNS:
 ```
-- 会列出同一张证书适用的所有域名 ✅，可以用来找同一个经营者的其他网站
+- 会列出同一张证书适用的所有域名 ，可以用来找同一个经营者的其他网站
 - 例外：CDN 的共用证书可能列出互不相关的域名，不能直接当成同一伙人
 
----
 ## 6. DNS 及子域名（6 个任务）
 
 ![DNS 查询过程白板图](/assets/images/posts/zhigeng-domain/whiteboard-dns-lookup.png)
@@ -411,7 +289,7 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
 - **递归**＝你只问一次，对方帮你问到底
 - **权威 DNS 服务器**＝保存这个域名正式设置的服务器，它的答案才算数
 
-⚠️ 课程用 `192.168.1.1` 当作网站 IP 的例子。这是内网 IP，公开网站不会用，原因见 [《IP 地址》篇的 1.3 节](#/archives/zhigeng-ip)。
+课程用 `192.168.1.1` 当作网站 IP 的例子。这是内网 IP，公开网站不会用，原因见 [《IP 地址》篇的 1.3 节](#/archives/zhigeng-ip)。
 
 ### 6.2 子域名
 **子域名**＝在主域名前面再加一段，用来分隔网站的不同部分。`mail.example.com` 和 `shop.example.com` 都是 `example.com` 的子域名。
@@ -420,7 +298,7 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
 |---|---|
 | 组织结构 | 区分部门或校区，如 `engineering.company.com`、`west.school.edu` |
 | 功能划分 | `support.` 给客服，`blog.` 给博客 |
-| 优化 SEO | 搜索引擎可能把子域名当成独立网站分别评分 📖 |
+| 优化 SEO | 搜索引擎可能把子域名当成独立网站分别评分 |
 
 **办案怎么用**：子域名由域名主人自己设置，可以随意取名。`baidu.com.login.example` 的主人是 `login.example`，<mark>不是百度</mark>。
 
@@ -435,7 +313,7 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
 | **MX** | 指定收邮件的服务器 | `mail.example.com` |
 | **TXT** | 存放文字 | 证明域名是你的，或设置 SPF、DKIM（防止别人冒用你的域名发邮件） |
 
-⚠️ 课程说 NS、PTR、SRV、SOA 不常用，可以不了解。做网站侦查时，<mark>NS 和 PTR 值得认识</mark>：
+课程说 NS、PTR、SRV、SOA 不常用，可以不了解。做网站侦查时，<mark>NS 和 PTR 值得认识</mark>：
 
 | 记录 | 作用 | 用处 |
 |---|---|---|
@@ -449,7 +327,7 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
 | 选项 | 判断 | 原因 |
 |---|---|---|
 | A 直接和目标服务器连接 | ✗ | 还没拿到 IP，没办法连 |
-| <mark>B 检查本地缓存</mark> | ✓ 答案 ✅ | 先看有没有旧答案 |
+| <mark>B 检查本地缓存</mark> | ✓ | 先看有没有旧答案 |
 | C 向根服务器查询 | ✗ | 缓存没有，才由 DNS 服务器去问 |
 | D 向顶级域名服务器查询 | ✗ | 在根服务器之后 |
 
@@ -459,7 +337,7 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
 | 选项 | 判断 | 原因 |
 |---|---|---|
 | A CNAME 记录 | ✗ | 结果应该是域名 |
-| <mark>B A 记录</mark> | ✓ 答案 ✅ | 四段数字＝IPv4 |
+| <mark>B A 记录</mark> | ✓ | 四段数字＝IPv4 |
 | C MX 记录 | ✗ | 结果应该是邮件服务器名称 |
 | D AAAA 记录 | ✗ | 结果应该是 IPv6，有 `:` |
 
@@ -471,7 +349,7 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
 | 选项 | 判断 | 原因 |
 |---|---|---|
 | A A 记录 | ✗ | 指向 IPv4 |
-| <mark>B CNAME 记录</mark> | ✓ 答案 ✅ | 别名，指向另一个域名 |
+| <mark>B CNAME 记录</mark> | ✓ | 别名，指向另一个域名 |
 | C MX 记录 | ✗ | 只管收邮件 |
 | D AAAA 记录 | ✗ | 指向 IPv6 |
 
@@ -482,21 +360,20 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
    ```
 2. 找 `Answer` 后面的内容，`type` 是记录种类，`data` 是答案：
 
-| `type` | 记录 | 这次的 `data` ✅ |
+| `type` | 记录 | 这次的 `data` |
 |---|---|---|
 | 5 | CNAME | `www.a.shifen.com.` |
 | 1 | A | `36.152.44.93` 和 `36.152.44.132` |
 
 3. 读法：`www.baidu.com` 是别名，先指到 `www.a.shifen.com`，再得到两个 IP
 4. 换别的记录：把最后的 `A` 改成 `AAAA`、`MX`、`TXT` 或 `NS`
-   - 查 `MX`、`TXT`、`NS` 时，<mark>`name` 要换成主域名</mark>，不要带 `www.`。例如 `name=qq.com&type=MX` ✅
+   - 查 `MX`、`TXT`、`NS` 时，<mark>`name` 要换成主域名</mark>，不要带 `www.`。例如 `name=qq.com&type=MX` 
    - 会看到 `10 mx3.qq.com.` 这样的结果，前面的数字是优先顺序，越小越先用
    - 返回的 `type` 也会变：2＝NS、15＝MX、16＝TXT、28＝AAAA
 
 > **⚠️ 开着 VPN 或代理时，别用终端的 nslookup、dig 当证据**
-> 我在这台 Mac 上用 `nslookup www.baidu.com`，得到的是 `198.18.0.15` ✅。这是代理软件给的假 IP，不是百度的。<mark>看到 `198.18.` 或 `198.19.` 开头就要换方法</mark>，用上面的网页查询，或关掉代理再查。
+> 我在这台 Mac 上用 `nslookup www.baidu.com`，得到的是 `198.18.0.15` 。这是代理软件给的假 IP，不是百度的。<mark>看到 `198.18.` 或 `198.19.` 开头就要换方法</mark>，用上面的网页查询，或关掉代理再查。
 
----
 ## 7. CDN（4 个任务）
 
 ### 7.1 定义
@@ -525,7 +402,7 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
 - ② 得到的 IP。8 个地点得到 4 个不同的 IP ➜ 这是使用 CDN 的特征
 - 最右边的 TTL 是 Ping 的数值，和 DNS 缓存时间是两回事，可以先忽略
 
-**我用另一种方法再验证** ✅：请阿里公共 DNS 分别假装用户在不同地点，查同一个域名：
+**我用另一种方法再验证** ：请阿里公共 DNS 分别假装用户在不同地点，查同一个域名：
 
 | 模拟地点 | 得到的 IP |
 |---|---|
@@ -538,7 +415,7 @@ echo | openssl s_client -connect www.baidu.com:443 -servername www.baidu.com 2>/
 https://dns.alidns.com/resolve?name=www.baidu.com&type=A&edns_client_subnet=202.96.128.0/24
 ```
 
-⚠️ 不同地点得到不同 IP 是“可能用了 CDN”，不是铁证。大型网站在多个机房放自己的服务器，也会有同样结果。反过来，用任播 IP 的 CDN 在各地会看到<mark>同一个 IP</mark>（见 [《IP 地址》篇的第 3 节](#/archives/zhigeng-ip)）。要再看 CNAME 和 IP 的所属公司。
+ 不同地点得到不同 IP 是“可能用了 CDN”，不是铁证。大型网站在多个机房放自己的服务器，也会有同样结果。反过来，用任播 IP 的 CDN 在各地会看到<mark>同一个 IP</mark>（见 [《IP 地址》篇的第 3 节](#/archives/zhigeng-ip)）。要再看 CNAME 和 IP 的所属公司。
 
 ### 7.4 考题：作用原理
 **题目**：CDN 怎么显著提高网页加载速度？
@@ -546,7 +423,7 @@ https://dns.alidns.com/resolve?name=www.baidu.com&type=A&edns_client_subnet=202.
 | 选项 | 判断 | 原因 |
 |---|---|---|
 | A 压缩网页内容 | ✗ | 有些 CDN 会压缩，但不是主要原理 |
-| <mark>B 减少数据传输的距离</mark> | ✓ 答案 ✅ | 从较近的服务器提供内容 |
+| <mark>B 减少数据传输的距离</mark> | ✓ | 从较近的服务器提供内容 |
 | C 增加服务器的处理能力 | ✗ | 是分散到多地，不是把单台变强 |
 | D 减少网页内容 | ✗ | 内容不会变少 |
 
@@ -665,8 +542,8 @@ AAAA 记录，因为是 IPv6。
 | Load Balancing | 负载均衡 | 把流量分给多台服务器 |
 | WAF | 网站应用防火墙 | 挡掉攻击网站的请求 |
 
----
 ## 今日重点
+
 - 先取主域名再查，`.com.cn` 这类要取三段
 - 注册商卖域名、注册局管后缀，<mark>要调资料先找注册商</mark>
 - 域名会换主人，要用注册邮箱等第二线索核对是不是同一批资料
